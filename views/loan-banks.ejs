@@ -1,0 +1,339 @@
+<%- include("partials/header") %>
+
+<section class="loans-wrapper">
+
+  <!-- HERO SECTION -->
+  <div class="loans-hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-icon">🏦</span>
+        <span class="badge-text">Trusted Lenders</span>
+      </div>
+      <h1 class="hero-title">Find Your Perfect Loan</h1>
+      <p class="hero-subtitle">Compare interest rates from India's top banks in one place</p>
+      <p class="hero-desc">Whether you need a personal loan, home loan, or business funding — we help you find the best rates with transparent comparisons and instant eligibility checks.</p>
+      
+      <div class="hero-features">
+        <div class="feature-pill">
+          <span class="pill-check">✓</span>
+          <span>No Hidden Charges</span>
+        </div>
+        <div class="feature-pill">
+          <span class="pill-check">✓</span>
+          <span>Instant Approval</span>
+        </div>
+        <div class="feature-pill">
+          <span class="pill-check">✓</span>
+          <span>Paperless Process</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="loan-calculator-preview">
+        <div class="calculator-icon">💰</div>
+        <h4>Quick EMI Check</h4>
+        <div class="calc-preview-row">
+          <span>₹5,00,000 @ 10.5%</span>
+        </div>
+        <div class="calc-preview-result">
+          <span class="result-label">Monthly EMI</span>
+          <span class="result-value">₹13,915</span>
+        </div>
+        <a href="/calculators" class="calc-link">Try Full Calculator →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div class="filter-section">
+      <span class="filter-label">Filter by Bank Type:</span>
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="all">
+          All Banks (<%= banks.length %>)
+        </button>
+        <button class="filter-pill" data-filter="Public">
+          Public Sector
+        </button>
+        <button class="filter-pill" data-filter="Private">
+          Private Banks
+        </button>
+        <button class="filter-pill" data-filter="NBFC">
+          NBFCs
+        </button>
+      </div>
+    </div>
+    <div class="sort-section">
+      <span class="sort-label">Sort by:</span>
+      <select class="sort-select">
+        <option value="rate-low">Interest Rate (Low to High)</option>
+        <option value="rate-high">Interest Rate (High to Low)</option>
+        <option value="amount-high">Max Loan Amount (High to Low)</option>
+        <option value="name">Bank Name (A-Z)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- INFO BANNER -->
+  <div class="info-banner">
+    <div class="banner-icon">💡</div>
+    <div class="banner-content">
+      <h4>How to Choose the Right Bank?</h4>
+      <p>Compare interest rates, processing fees, and loan tenure. Lower interest rates save thousands in the long run. Check eligibility criteria before applying to avoid credit score impact from multiple rejections.</p>
+    </div>
+  </div>
+
+  <!-- BANK COMPARISON SECTION -->
+  <div class="banks-section">
+    <div class="section-header">
+      <h2 class="section-title">Available Lenders</h2>
+      <p class="section-subtitle">Showing <%= banks.length %> verified banks and financial institutions</p>
+    </div>
+
+    <div class="bank-grid">
+      <% banks.forEach(bank => { %>
+        <div class="bank-card" data-bank-type="<%= bank.bank_type %>">
+          
+          <!-- Card Header -->
+          <div class="card-header">
+            <div class="bank-logo">
+              <div class="logo-placeholder">
+                <%= bank.bank_name.substring(0, 2).toUpperCase() %>
+              </div>
+            </div>
+            <div class="bank-info">
+              <h3 class="bank-name"><%= bank.bank_name %></h3>
+              <span class="bank-type-badge <%= bank.bank_type.toLowerCase() %>">
+                <%= bank.bank_type %>
+              </span>
+            </div>
+            <div class="bank-trust">
+              <div class="trust-badge">
+                <span class="trust-icon">✓</span>
+                <span class="trust-text">Verified</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-body">
+            
+            <!-- Interest Rate Highlight -->
+            <div class="rate-highlight">
+              <div class="rate-box">
+                <span class="rate-label">Interest Rate</span>
+                <div class="rate-value">
+                  <span class="rate-number"><%= bank.interest_rate %></span>
+                  <span class="rate-percent">% p.a.</span>
+                </div>
+                <span class="rate-badge 
+                  <%= bank.interest_rate < 10 ? 'excellent' : bank.interest_rate < 12 ? 'good' : 'average' %>">
+                  <%= bank.interest_rate < 10 ? 'Excellent Rate' : bank.interest_rate < 12 ? 'Good Rate' : 'Competitive' %>
+                </span>
+              </div>
+            </div>
+
+            <!-- Key Features -->
+            <div class="bank-features">
+              <div class="feature-row">
+                <span class="feature-icon">💰</span>
+                <div class="feature-content">
+                  <span class="feature-label">Maximum Loan Amount</span>
+                  <span class="feature-value">
+                    <%= typeof bank.max_loan_amount === 'number' 
+                        ? '₹' + bank.max_loan_amount.toLocaleString('en-IN')
+                        : bank.max_loan_amount %>
+                  </span>
+                </div>
+              </div>
+
+              <div class="feature-row">
+                <span class="feature-icon">📅</span>
+                <div class="feature-content">
+                  <span class="feature-label">Loan Tenure</span>
+                  <span class="feature-value">Up to 5 years</span>
+                </div>
+              </div>
+
+              <div class="feature-row">
+                <span class="feature-icon">⚡</span>
+                <div class="feature-content">
+                  <span class="feature-label">Processing Time</span>
+                  <span class="feature-value">2-3 days</span>
+                </div>
+              </div>
+
+              <div class="feature-row">
+                <span class="feature-icon">📄</span>
+                <div class="feature-content">
+                  <span class="feature-label">Documentation</span>
+                  <span class="feature-value">Minimal paperwork</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Benefits List -->
+            <div class="benefits-list">
+              <div class="benefit-item">
+                <span class="benefit-check">✓</span>
+                <span>No prepayment penalty</span>
+              </div>
+              <div class="benefit-item">
+                <span class="benefit-check">✓</span>
+                <span>Flexible EMI options</span>
+              </div>
+              <div class="benefit-item">
+                <span class="benefit-check">✓</span>
+                <span>Digital disbursement</span>
+              </div>
+            </div>
+
+            <!-- Eligibility Preview -->
+            <div class="eligibility-preview">
+              <div class="eligibility-icon">🎯</div>
+              <div class="eligibility-text">
+                <span class="eligibility-label">Min. Salary Required</span>
+                <span class="eligibility-value">₹25,000/month</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Card Footer -->
+          <div class="card-footer">
+            <a href="/loan-banks/<%= bank.id %>" class="view-details-btn">
+              <span class="btn-icon">🔍</span>
+              <span class="btn-text">View Full Details</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- WHY CHOOSE US SECTION -->
+  <div class="why-choose-section">
+    <h2 class="section-title">Why Apply Through FinAssist?</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🔍</div>
+        <h4>Compare & Save</h4>
+        <p>See all bank rates in one place and choose the lowest interest rate to save lakhs over loan tenure</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h4>Instant Approval</h4>
+        <p>Get loan approval within 24 hours with our digital application process and minimal documentation</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🛡️</div>
+        <h4>100% Secure</h4>
+        <p>Bank-level encryption and data protection. Your information is never shared without consent</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h4>Expert Support</h4>
+        <p>Our loan advisors guide you through eligibility, documentation, and approval process for free</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOAN TYPES SECTION -->
+  <div class="loan-types-section">
+    <h2 class="section-title">Popular Loan Types</h2>
+    <div class="loan-types-grid">
+      <div class="loan-type-card">
+        <div class="type-icon">🏠</div>
+        <h4>Home Loans</h4>
+        <p>Starting from 8.5% p.a.</p>
+        <span class="type-link">Explore →</span>
+      </div>
+      <div class="loan-type-card">
+        <div class="type-icon">👤</div>
+        <h4>Personal Loans</h4>
+        <p>Starting from 10.5% p.a.</p>
+        <span class="type-link">Explore →</span>
+      </div>
+      <div class="loan-type-card">
+        <div class="type-icon">💼</div>
+        <h4>Business Loans</h4>
+        <p>Starting from 12% p.a.</p>
+        <span class="type-link">Explore →</span>
+      </div>
+      <div class="loan-type-card">
+        <div class="type-icon">🎓</div>
+        <h4>Education Loans</h4>
+        <p>Starting from 9% p.a.</p>
+        <span class="type-link">Explore →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA SECTION -->
+  <div class="cta-section">
+    <div class="cta-card">
+      <div class="cta-left">
+        <h3>Not Sure Which Loan to Choose?</h3>
+        <p>Our loan advisors will help you find the best option based on your income, credit score, and requirements</p>
+      </div>
+      <div class="cta-right">
+        <button class="cta-btn">
+          <span class="cta-icon">📞</span>
+          Talk to Expert
+        </button>
+        <p class="cta-note">Free consultation • No obligations</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+// Filter functionality
+document.querySelectorAll('.filter-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Update active state
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const filter = btn.getAttribute('data-filter');
+    const cards = document.querySelectorAll('.bank-card');
+    
+    cards.forEach(card => {
+      if (filter === 'all' || card.getAttribute('data-bank-type') === filter) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// Sort functionality
+document.querySelector('.sort-select')?.addEventListener('change', (e) => {
+  const sortBy = e.target.value;
+  const grid = document.querySelector('.bank-grid');
+  const cards = Array.from(document.querySelectorAll('.bank-card'));
+  
+  cards.sort((a, b) => {
+    const aRate = parseFloat(a.querySelector('.rate-number').textContent);
+    const bRate = parseFloat(b.querySelector('.rate-number').textContent);
+    const aName = a.querySelector('.bank-name').textContent;
+    const bName = b.querySelector('.bank-name').textContent;
+    
+    switch(sortBy) {
+      case 'rate-low': return aRate - bRate;
+      case 'rate-high': return bRate - aRate;
+      case 'name': return aName.localeCompare(bName);
+      default: return 0;
+    }
+  });
+  
+  cards.forEach(card => grid.appendChild(card));
+});
+</script>
+
+<%- include("partials/footer") %>

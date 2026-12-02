@@ -1,0 +1,112 @@
+<%- include("partials/header") %>
+
+<div class="onboarding-wrapper">
+  <div class="onboarding-card">
+
+    <div class="onboarding-header">
+      <div class="onboarding-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="onboarding-title">Complete Your Profile</h1>
+        <p class="onboarding-sub">This information helps us personalize your experience.</p>
+      </div>
+    </div>
+
+    <form action="/onboarding" method="POST" class="onboarding-form">
+
+      <!-- User Type -->
+      <div class="form-section">
+        <div class="section-heading">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          User Type
+        </div>
+        <div class="form-group full-width">
+          <label for="user_mode">Role</label>
+          <div class="select-wrapper">
+            <select id="user_mode" name="user_mode" required>
+              <option value="" disabled selected>Select your role</option>
+              <option value="student">🎓 Student</option>
+              <option value="village">🌾 Village / Beginner</option>
+              <option value="job">💼 Job Person</option>
+              <option value="loan">🏦 Loan Seeker</option>
+              <option value="foreman">🔑 Foreman</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Details -->
+      <div class="form-section">
+        <div class="section-heading">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Personal Details
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full Name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Rahul Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="age">Age <span class="req">*</span></label>
+            <input type="number" id="age" name="age" placeholder="28" min="18" max="100" required />
+          </div>
+          <div class="form-group">
+            <label for="gmail">Gmail</label>
+            <input type="email" id="gmail" name="gmail" placeholder="rahul@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="mobile">Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="mobile" name="mobile" placeholder="9876543210" required />
+          </div>
+          <div class="form-group">
+            <label for="aadhar">Aadhar Number <span class="req">*</span></label>
+            <input type="text" id="aadhar" name="aadhar" placeholder="1234 5678 9012" maxlength="14" required />
+          </div>
+          <div class="form-group">
+            <label for="pan">PAN Number</label>
+            <input type="text" id="pan" name="pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Details -->
+      <div class="form-section">
+        <div class="section-heading">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Bank Details
+        </div>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="bank">Bank Name</label>
+            <input type="text" id="bank" name="bank" placeholder="State Bank of India" />
+          </div>
+          <div class="form-group">
+            <label for="account">Account Number</label>
+            <input type="text" id="account" name="account" placeholder="00000012345678" />
+          </div>
+          <div class="form-group">
+            <label for="ifsc">IFSC Code</label>
+            <input type="text" id="ifsc" name="ifsc" placeholder="SBIN0001234" maxlength="11" style="text-transform:uppercase" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-notice">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Your data is encrypted and used only for KYC verification.
+      </div>
+
+      <button type="submit" class="ekyc-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+        Proceed to e-KYC
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

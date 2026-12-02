@@ -1,0 +1,226 @@
+<%- include("partials/header") %>
+
+<section class="chitfunds-wrapper">
+
+  <!-- HERO SECTION -->
+  <div class="chitfunds-hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-icon">🪙</span>
+        <span class="badge-text">Community Savings</span>
+      </div>
+      <h1 class="hero-title">Smart Chit Funds</h1>
+      <p class="hero-subtitle">Transparent, goal-based savings inspired by Indian traditions</p>
+      <p class="hero-desc">Join trusted savings groups where members contribute monthly and receive lump sum amounts when it's their turn. Perfect for weddings, education, or business needs.</p>
+      
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-icon">👥</div>
+          <div class="stat-content">
+            <h3>2,500+</h3>
+            <p>Active Members</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">💰</div>
+          <div class="stat-content">
+            <h3>₹12 Cr+</h3>
+            <p>Distributed</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">✓</div>
+          <div class="stat-content">
+            <h3>100%</h3>
+            <p>Transparent</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="visual-card">
+        <div class="visual-icon">🔄</div>
+        <h4>How It Works</h4>
+        <ol class="visual-steps">
+          <li><span class="step-number">1</span> Join a group</li>
+          <li><span class="step-number">2</span> Pay monthly</li>
+          <li><span class="step-number">3</span> Receive lump sum</li>
+          <li><span class="step-number">4</span> Continue till end</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO BANNER -->
+  <div class="info-banner">
+    <div class="banner-icon">ℹ️</div>
+    <div class="banner-content">
+      <h4>What is a Chit Fund?</h4>
+      <p>A chit fund (बचत समूह) is a traditional Indian savings scheme where a group of people contribute a fixed amount monthly. Each month, one member receives the total pool amount through auction or lottery. It's like a rotating savings club that helps you save discipline-wise while accessing lump sum when needed.</p>
+    </div>
+  </div>
+
+  <!-- PLANS SECTION -->
+  <div class="plans-section">
+    <div class="section-header">
+      <h2 class="section-title">Available Chit Fund Plans</h2>
+      <p class="section-subtitle">Choose a plan that matches your savings goal</p>
+    </div>
+
+    <div class="chit-grid">
+      <% plans.forEach(plan => { %>
+        <% if (plan.status === 'completed') { %>
+
+  <div class="chit-card completed-card">
+
+    <div class="completed-badge">
+      🏁 Auction Completed
+    </div>
+
+    <h2>₹<%= plan.total_amount.toLocaleString('en-IN') %></h2>
+
+    <p class="plan-title"><%= plan.plan_name %></p>
+
+    <div class="completed-info">
+      <p>👥 Members: <%= plan.members %> / <%= plan.members %></p>
+      <p>📅 Duration: <%= plan.duration_months %> Months</p>
+      <p>⚖ Risk Level: <%= plan.risk_level %></p>
+    </div>
+
+    <a href="/bidding/<%= plan.id %>" class="bidding-dashboard-btn">
+      ⚔ View Bidding Dashboard →
+    </a>
+
+  </div>
+
+<% } %>
+        <div class="chit-card">
+          <!-- Card Header -->
+          <div class="card-header">
+            <div class="plan-badge <%= plan.risk_level.toLowerCase() %>">
+              <% if (plan.risk_level === 'Low') { %>
+                <span class="badge-dot green"></span>
+              <% } else if (plan.risk_level === 'Medium') { %>
+                <span class="badge-dot yellow"></span>
+              <% } else { %>
+                <span class="badge-dot red"></span>
+              <% } %>
+              <%= plan.risk_level %> Risk
+            </div>
+            <div class="plan-amount">
+              <span class="currency">₹</span>
+              <span class="amount"><%= plan.total_amount.toLocaleString('en-IN') %></span>
+            </div>
+            <h3 class="plan-name"><%= plan.plan_name %></h3>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-body">
+            <div class="plan-features">
+              <div class="feature-item">
+                <span class="feature-icon">💰</span>
+                <div class="feature-content">
+                  <p class="feature-label">Monthly Contribution</p>
+                  <p class="feature-value">₹<%= plan.monthly_emi.toLocaleString('en-IN') %></p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <span class="feature-icon">📅</span>
+                <div class="feature-content">
+                  <p class="feature-label">Duration</p>
+                  <p class="feature-value"><%= plan.duration_months %> Months</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <span class="feature-icon">👥</span>
+                <div class="feature-content">
+                  <p class="feature-label">Total Members</p>
+                  <p class="feature-value"><%= plan.members %> People</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <span class="feature-icon">🎯</span>
+                <div class="feature-content">
+                  <p class="feature-label">Best For</p>
+                  <p class="feature-value">
+                    <% if (plan.total_amount < 50000) { %>
+                      Small Goals
+                    <% } else if (plan.total_amount < 200000) { %>
+                      Mid-Size Needs
+                    <% } else { %>
+                      Big Purchases
+                    <% } %>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="plan-availability">
+              <div class="availability-header">
+                <span class="availability-label">Seats Available</span>
+                <span class="availability-count"><%= Math.floor(plan.members * 0.3) %> / <%= plan.members %></span>
+              </div>
+              <div class="availability-bar">
+                <div class="availability-fill" style="width: <%= (plan.members * 0.3 / plan.members) * 100 %>%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="card-footer">
+            <a href="/chitfunds/<%= plan.id %>" class="view-details-btn">
+              <span class="btn-text">View Full Details</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  
+
+  <!-- BENEFITS SECTION -->
+  <div class="benefits-section">
+    <h2 class="section-title">Why Choose Chit Funds?</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">💪</div>
+        <h4>Disciplined Savings</h4>
+        <p>Fixed monthly contributions help you build a strong savings habit without effort</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h4>Quick Access</h4>
+        <p>Get lump sum amount when it's your turn - perfect for emergencies or planned expenses</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <h4>Community Trust</h4>
+        <p>Join verified groups with transparent processes and regular updates</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔒</div>
+        <h4>Bank Protected</h4>
+        <p>All transactions through bank accounts - no cash handling, fully traceable</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFETY NOTICE -->
+  <div class="safety-notice">
+    <div class="notice-icon">🛡️</div>
+    <div class="notice-content">
+      <h4>Your Safety is Our Priority</h4>
+      <p>All chit funds on FinAssist are registered and follow RBI guidelines. We verify every member, maintain transparent records, and ensure timely disbursements. Your contributions are tracked digitally and payouts are made only to verified bank accounts.</p>
+    </div>
+  </div>
+
+</section>
+
+<%- include("partials/footer") %>

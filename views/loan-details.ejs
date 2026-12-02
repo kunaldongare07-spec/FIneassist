@@ -1,0 +1,525 @@
+<%- include("partials/header") %>
+
+<section class="bank-details-wrapper">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="/loans" class="breadcrumb-link">← Back to All Banks</a>
+  </div>
+
+  <!-- BANK HEADER -->
+  <div class="bank-header">
+    <div class="bank-header-left">
+      <div class="bank-logo-large">
+        <%= bank.bank_name.substring(0, 2).toUpperCase() %>
+      </div>
+      <div class="bank-header-info">
+        <h1 class="bank-title"><%= bank.bank_name %></h1>
+        <div class="bank-meta">
+          <span class="bank-type-pill <%= bank.bank_type.toLowerCase() %>">
+            <%= bank.bank_type %> Bank
+          </span>
+          <div class="bank-rating">
+            <span class="rating-stars">★★★★☆</span>
+            <span class="rating-text">4.2 (2,340 reviews)</span>
+          </div>
+        </div>
+        <div class="trust-badges">
+          <span class="trust-badge">✓ RBI Approved</span>
+          <span class="trust-badge">✓ Instant Approval</span>
+          <span class="trust-badge">✓ Paperless Process</span>
+        </div>
+      </div>
+    </div>
+    <div class="bank-header-right">
+      <div class="rate-display">
+        <span class="rate-label">Interest Rate Starting From</span>
+        <div class="rate-value">
+          <span class="rate-number"><%= bank.interest_rate %></span>
+          <span class="rate-percent">% p.a.</span>
+        </div>
+        <button class="apply-now-btn">
+          <span class="btn-icon">✓</span>
+          Apply Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK HIGHLIGHTS -->
+  <div class="highlights-section">
+    <div class="highlight-card">
+      <div class="highlight-icon">💰</div>
+      <div class="highlight-content">
+        <span class="highlight-label">Loan Amount</span>
+        <span class="highlight-value">Up to <%= bank.max_loan_amount || '₹50 Lakhs' %></span>
+      </div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">📅</div>
+      <div class="highlight-content">
+        <span class="highlight-label">Tenure</span>
+        <span class="highlight-value"><%= bank.tenure || 'Up to 5 years' %></span>
+      </div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">⚡</div>
+      <div class="highlight-content">
+        <span class="highlight-label">Processing Time</span>
+        <span class="highlight-value">2-3 Working Days</span>
+      </div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">🎯</div>
+      <div class="highlight-content">
+        <span class="highlight-label">Min. Salary</span>
+        <span class="highlight-value">₹25,000/month</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMI CALCULATOR SECTION -->
+  <div class="calculator-section">
+    <h2 class="section-title">Calculate Your Monthly EMI</h2>
+    <div class="calculator-card">
+      <div class="calculator-left">
+        <div class="calc-input-group">
+          <label>Loan Amount (₹)</label>
+          <input type="number" id="loanAmount" value="500000" min="50000" max="5000000" step="50000" class="calc-input">
+          <input type="range" id="loanAmountSlider" value="500000" min="50000" max="5000000" step="50000" class="calc-slider">
+        </div>
+
+        <div class="calc-input-group">
+          <label>Interest Rate (% p.a.)</label>
+          <input type="number" id="interestRate" value="<%= bank.interest_rate %>" min="8" max="20" step="0.1" class="calc-input">
+          <input type="range" id="interestSlider" value="<%= bank.interest_rate %>" min="8" max="20" step="0.1" class="calc-slider">
+        </div>
+
+        <div class="calc-input-group">
+          <label>Loan Tenure (Months)</label>
+          <input type="number" id="tenure" value="36" min="6" max="60" step="6" class="calc-input">
+          <input type="range" id="tenureSlider" value="36" min="6" max="60" step="6" class="calc-slider">
+        </div>
+      </div>
+
+      <div class="calculator-right">
+        <div class="emi-result-card">
+          <div class="emi-result-item">
+            <span class="emi-label">Monthly EMI</span>
+            <h2 class="emi-value" id="emiValue">₹16,134</h2>
+          </div>
+          <div class="emi-breakdown">
+            <div class="breakdown-row">
+              <span class="breakdown-label">Principal Amount</span>
+              <span class="breakdown-value" id="principalValue">₹5,00,000</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="breakdown-label">Total Interest</span>
+              <span class="breakdown-value" id="interestValue">₹80,824</span>
+            </div>
+            <div class="breakdown-row total">
+              <span class="breakdown-label">Total Payment</span>
+              <span class="breakdown-value" id="totalValue">₹5,80,824</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY FEATURES GRID -->
+  <div class="features-section">
+    <h2 class="section-title">Loan Features & Charges</h2>
+    <div class="details-grid">
+      
+      <div class="detail-card highlight">
+        <div class="card-icon">📊</div>
+        <h3>Interest Rate</h3>
+        <p class="detail-value"><%= bank.interest_rate %>% p.a.</p>
+        <p class="detail-desc">Fixed rate • No hidden charges</p>
+      </div>
+
+      <div class="detail-card">
+        <div class="card-icon">💳</div>
+        <h3>Processing Fee</h3>
+        <p class="detail-value"><%= bank.processing_fee || '1.5% + GST' %></p>
+        <p class="detail-desc">One-time payment at disbursement</p>
+      </div>
+
+      <div class="detail-card">
+        <div class="card-icon">📅</div>
+        <h3>Loan Tenure</h3>
+        <p class="detail-value"><%= bank.tenure || '6 months to 5 years' %></p>
+        <p class="detail-desc">Flexible repayment options</p>
+      </div>
+
+      <div class="detail-card">
+        <div class="card-icon">🔄</div>
+        <h3>Prepayment Charges</h3>
+        <p class="detail-value"><%= bank.prepayment_charges || 'Nil after 6 months' %></p>
+        <p class="detail-desc">Close loan early without penalty</p>
+      </div>
+
+      <div class="detail-card">
+        <div class="card-icon">⚡</div>
+        <h3>Disbursement Time</h3>
+        <p class="detail-value">24-48 hours</p>
+        <p class="detail-desc">After document verification</p>
+      </div>
+
+      <div class="detail-card">
+        <div class="card-icon">🎯</div>
+        <h3>Min. Loan Amount</h3>
+        <p class="detail-value">₹50,000</p>
+        <p class="detail-desc">Maximum up to <%= bank.max_loan_amount || '₹50 Lakhs' %></p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ELIGIBILITY SECTION -->
+  <div class="eligibility-section">
+    <h2 class="section-title">Eligibility Criteria</h2>
+    <div class="eligibility-grid">
+      
+      <div class="eligibility-card">
+        <div class="eligibility-icon">👤</div>
+        <h4>Age</h4>
+        <p>21 to 60 years</p>
+      </div>
+
+      <div class="eligibility-card">
+        <div class="eligibility-icon">💼</div>
+        <h4>Employment</h4>
+        <p>Salaried or Self-Employed</p>
+      </div>
+
+      <div class="eligibility-card">
+        <div class="eligibility-icon">💰</div>
+        <h4>Minimum Salary</h4>
+        <p>₹25,000 per month (in-hand)</p>
+      </div>
+
+      <div class="eligibility-card">
+        <div class="eligibility-icon">📊</div>
+        <h4>Credit Score</h4>
+        <p>650+ (Higher is better)</p>
+      </div>
+
+      <div class="eligibility-card">
+        <div class="eligibility-icon">🏢</div>
+        <h4>Work Experience</h4>
+        <p>Minimum 2 years</p>
+      </div>
+
+      <div class="eligibility-card">
+        <div class="eligibility-icon">🏠</div>
+        <h4>Residence</h4>
+        <p>Indian Resident</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DOCUMENTS REQUIRED -->
+  <div class="documents-section">
+    <h2 class="section-title">Required Documents</h2>
+    <div class="documents-list">
+      
+      <div class="document-item">
+        <div class="doc-check">✓</div>
+        <div class="doc-content">
+          <h4>Identity Proof</h4>
+          <p>Aadhaar Card, PAN Card, Passport, Voter ID, or Driving License</p>
+        </div>
+      </div>
+
+      <div class="document-item">
+        <div class="doc-check">✓</div>
+        <div class="doc-content">
+          <h4>Address Proof</h4>
+          <p>Aadhaar Card, Passport, Utility Bills (not older than 3 months)</p>
+        </div>
+      </div>
+
+      <div class="document-item">
+        <div class="doc-check">✓</div>
+        <div class="doc-content">
+          <h4>Income Proof (Salaried)</h4>
+          <p>Last 3 months salary slips + Last 6 months bank statements</p>
+        </div>
+      </div>
+
+      <div class="document-item">
+        <div class="doc-check">✓</div>
+        <div class="doc-content">
+          <h4>Income Proof (Self-Employed)</h4>
+          <p>ITR for last 2 years + Last 6 months bank statements + Business proof</p>
+        </div>
+      </div>
+
+      <div class="document-item">
+        <div class="doc-check">✓</div>
+        <div class="doc-content">
+          <h4>Passport Size Photographs</h4>
+          <p>2 recent photographs (white background)</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- APPLICATION PROCESS -->
+  <div class="process-section">
+    <h2 class="section-title">How to Apply</h2>
+    <div class="process-timeline">
+      
+      <div class="process-step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h4>Fill Application</h4>
+          <p>Complete the online form with basic details (takes 2 minutes)</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h4>Upload Documents</h4>
+          <p>Submit scanned copies of required documents digitally</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h4>Instant Verification</h4>
+          <p>AI-powered document verification in minutes</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h4>Get Approval</h4>
+          <p>Receive loan approval decision within 24-48 hours</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h4>Disbursement</h4>
+          <p>Amount credited to your bank account instantly</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="comparison-section">
+    <h2 class="section-title">Compare with Other Banks</h2>
+    <div class="comparison-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Bank Name</th>
+            <th>Interest Rate</th>
+            <th>Processing Fee</th>
+            <th>Max Loan</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="current-bank">
+            <td><strong><%= bank.bank_name %></strong> <span class="current-tag">Current</span></td>
+            <td><%= bank.interest_rate %>%</td>
+            <td><%= bank.processing_fee || '1.5% + GST' %></td>
+            <td><%= bank.max_loan_amount || '₹50L' %></td>
+            <td><button class="compare-btn selected">Selected</button></td>
+          </tr>
+          <tr>
+            <td>HDFC Bank</td>
+            <td>10.75%</td>
+            <td>2% + GST</td>
+            <td>₹40L</td>
+            <td><a href="#" class="compare-btn">View Details</a></td>
+          </tr>
+          <tr>
+            <td>SBI Personal Loan</td>
+            <td>11.15%</td>
+            <td>1% + GST</td>
+            <td>₹50L</td>
+            <td><a href="#" class="compare-btn">View Details</a></td>
+          </tr>
+          <tr>
+            <td>ICICI Bank</td>
+            <td>10.85%</td>
+            <td>2.5% + GST</td>
+            <td>₹35L</td>
+            <td><a href="#" class="compare-btn">View Details</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FAQs -->
+  <div class="faq-section">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>What is the minimum credit score required?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>A minimum credit score of 650 is required. However, a score above 750 increases your chances of approval and may get you better interest rates.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Can I prepay my loan without charges?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, prepayment is allowed after 6 months with no charges. Within first 6 months, a nominal charge may apply as per RBI guidelines.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>How long does disbursement take?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Once your documents are verified and loan is approved, the amount is disbursed to your bank account within 24-48 hours.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Is income proof mandatory?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, income proof is mandatory to assess your repayment capacity. Salaried individuals need salary slips, while self-employed need ITR documents.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>What happens if I miss an EMI payment?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Missing EMI payments can lead to late payment charges and negatively impact your credit score. Contact the bank immediately if you foresee payment issues.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta-section">
+    <div class="cta-card-final">
+      <div class="cta-content">
+        <h3>Ready to Apply for a Loan?</h3>
+        <p>Get instant approval and disbursement within 48 hours. No hidden charges.</p>
+        <div class="cta-features">
+          <span class="cta-feature">✓ 100% Paperless</span>
+          <span class="cta-feature">✓ Quick Approval</span>
+          <span class="cta-feature">✓ Secure Process</span>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <button class="cta-primary-btn">
+          <span class="cta-icon">✓</span>
+          Apply Now
+        </button>
+        <button class="cta-secondary-btn">
+          <span class="cta-icon">📞</span>
+          Talk to Expert
+        </button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+// EMI Calculator
+function calculateEMI() {
+  const P = parseFloat(document.getElementById('loanAmount').value);
+  const R = parseFloat(document.getElementById('interestRate').value) / (12 * 100);
+  const N = parseFloat(document.getElementById('tenure').value);
+  
+  const EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+  const totalPayment = EMI * N;
+  const totalInterest = totalPayment - P;
+  
+  document.getElementById('emiValue').textContent = '₹' + Math.round(EMI).toLocaleString('en-IN');
+  document.getElementById('principalValue').textContent = '₹' + P.toLocaleString('en-IN');
+  document.getElementById('interestValue').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+  document.getElementById('totalValue').textContent = '₹' + Math.round(totalPayment).toLocaleString('en-IN');
+}
+
+// Sync sliders with inputs
+document.getElementById('loanAmountSlider').addEventListener('input', (e) => {
+  document.getElementById('loanAmount').value = e.target.value;
+  calculateEMI();
+});
+
+document.getElementById('loanAmount').addEventListener('input', (e) => {
+  document.getElementById('loanAmountSlider').value = e.target.value;
+  calculateEMI();
+});
+
+document.getElementById('interestSlider').addEventListener('input', (e) => {
+  document.getElementById('interestRate').value = e.target.value;
+  calculateEMI();
+});
+
+document.getElementById('interestRate').addEventListener('input', (e) => {
+  document.getElementById('interestSlider').value = e.target.value;
+  calculateEMI();
+});
+
+document.getElementById('tenureSlider').addEventListener('input', (e) => {
+  document.getElementById('tenure').value = e.target.value;
+  calculateEMI();
+});
+
+document.getElementById('tenure').addEventListener('input', (e) => {
+  document.getElementById('tenureSlider').value = e.target.value;
+  calculateEMI();
+});
+
+// Initialize calculation
+calculateEMI();
+
+// FAQ Toggle
+document.querySelectorAll('.faq-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const faqItem = question.parentElement;
+    const isOpen = faqItem.classList.contains('open');
+    
+    // Close all FAQs
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.classList.remove('open');
+      item.querySelector('.faq-toggle').textContent = '+';
+    });
+    
+    // Open clicked FAQ if it wasn't open
+    if (!isOpen) {
+      faqItem.classList.add('open');
+      question.querySelector('.faq-toggle').textContent = '−';
+    }
+  });
+});
+</script>
+
+<%- include("partials/footer") %>

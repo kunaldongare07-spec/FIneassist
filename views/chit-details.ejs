@@ -1,0 +1,122 @@
+<%- include("partials/header") %>
+
+<div class="details-wrapper">
+
+  <!-- HERO -->
+  <div class="details-hero">
+    <div class="hero-meta">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Chit Fund Plan
+    </div>
+    <h1 class="hero-title"><%= plan.plan_name %></h1>
+    <div class="hero-amount">₹<%= Number(plan.total_amount).toLocaleString('en-IN') %></div>
+    <p class="hero-sub">Transparent community savings with clear rules &amp; timelines</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hstat-value">₹<%= Number(plan.monthly_emi).toLocaleString('en-IN') %></span>
+        <span class="hstat-label">/ month</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hstat-value"><%= plan.duration_months %></span>
+        <span class="hstat-label">months</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hstat-value"><%= plan.members %></span>
+        <span class="hstat-label">members</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hstat-value risk-badge risk-<%= plan.risk_level.toLowerCase() %>"><%= plan.risk_level %></span>
+        <span class="hstat-label">risk</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="details-body">
+
+    <!-- RULES + RIGHT COLUMN -->
+    <div class="details-columns">
+
+      <!-- RULES -->
+      <div class="rules-box">
+        <div class="box-header">
+          <div class="box-header-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          Rules &amp; Regulations
+        </div>
+        <ul class="rules-list">
+          <li>Each member pays the monthly amount on time</li>
+          <li>One member receives the chit amount every month</li>
+          <li>Payout decided via auction or lottery</li>
+          <li>Bank transfer only — no cash involved</li>
+          <li>Late payments may delay eligibility</li>
+          <li>Early exit is discouraged</li>
+          <li>All terms are transparent and fixed</li>
+        </ul>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-column">
+
+        <!-- PLAN SUMMARY -->
+        <div class="summary-card">
+          <div class="box-header">
+            <div class="box-header-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            Plan Summary
+          </div>
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Total Pool</span>
+              <strong>₹<%= Number(plan.total_amount).toLocaleString('en-IN') %></strong>
+            </div>
+            <div class="summary-row">
+              <span>Monthly EMI</span>
+              <strong>₹<%= Number(plan.monthly_emi).toLocaleString('en-IN') %></strong>
+            </div>
+            <div class="summary-row">
+              <span>Duration</span>
+              <strong><%= plan.duration_months %> Months</strong>
+            </div>
+            <div class="summary-row">
+              <span>Group Size</span>
+              <strong><%= plan.members %> Members</strong>
+            </div>
+            <div class="summary-row last">
+              <span>Risk Level</span>
+              <strong class="risk-<%= plan.risk_level.toLowerCase() %>"><%= plan.risk_level %></strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- DISCLAIMER -->
+        <div class="disclaimer-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:1px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <span>Chit funds are discipline-based savings models. Enroll only if you can commit to monthly payments for the full duration.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="enroll-section">
+      <form action="/chitfunds/enroll/<%= plan.id %>" method="POST" class="enroll-form">
+        <button type="submit" class="enroll-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/>
+          </svg>
+          Secure My Seat
+        </button>
+      </form>
+      <p class="enroll-note">By enrolling, you agree to the rules &amp; payment schedule above.</p>
+    </div>
+
+  </div>
+</div>
+
+<%- include("partials/footer") %>

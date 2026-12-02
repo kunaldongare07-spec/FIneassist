@@ -1,0 +1,168 @@
+<%- include("partials/header") %>
+
+<div class="page-wrapper">
+  <div class="form-container">
+
+    <!-- HEADER -->
+    <div class="form-header">
+      <div class="form-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="form-title">Create New Chit Fund</h1>
+        <p class="form-subtitle">Set up a new fund plan for your members</p>
+      </div>
+    </div>
+
+    <form action="/create-chit" method="POST" class="chit-form" novalidate id="chitForm">
+
+      <!-- PLAN DETAILS -->
+      <div class="form-section">
+        <p class="section-label">Plan Details</p>
+        <div class="form-group">
+          <label for="plan_name">Plan Name</label>
+          <input
+            type="text"
+            id="plan_name"
+            name="plan_name"
+            class="plain-input"
+            placeholder="e.g. Gold Savings Plan 2025"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- FINANCIAL STRUCTURE -->
+      <div class="form-section">
+        <p class="section-label">Financial Structure</p>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="total_amount">Total Amount</label>
+            <div class="input-wrap prefix">
+              <span class="input-addon">₹</span>
+              <input
+                type="number"
+                id="total_amount"
+                name="total_amount"
+                placeholder="100000"
+                min="1"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="monthly_emi">Monthly EMI</label>
+            <div class="input-wrap prefix">
+              <span class="input-addon">₹</span>
+              <input
+                type="number"
+                id="monthly_emi"
+                name="monthly_emi"
+                placeholder="10000"
+                min="1"
+                required
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PLAN CONFIGURATION -->
+      <div class="form-section">
+        <p class="section-label">Plan Configuration</p>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="duration_months">Duration</label>
+            <div class="input-wrap suffix">
+              <input
+                type="number"
+                id="duration_months"
+                name="duration_months"
+                placeholder="12"
+                min="1"
+                required
+              />
+              <span class="input-addon">months</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="members">Total Members</label>
+            <div class="input-wrap prefix">
+              <span class="input-addon">👥</span>
+              <input
+                type="number"
+                id="members"
+                name="members"
+                placeholder="10"
+                min="2"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="risk_level">Risk Level</label>
+            <div class="select-wrap">
+              <select id="risk_level" name="risk_level" required>
+                <option value="" disabled selected>Select risk level</option>
+                <option value="low">🟢  Low — Stable returns</option>
+                <option value="medium">🟡  Medium — Balanced returns</option>
+                <option value="high">🔴  High — Higher risk</option>
+              </select>
+              <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div class="form-error" id="formError" style="display:none;">
+        ⚠ Please fill in all required fields before submitting.
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="form-actions">
+        <a href="/chitfunds" class="btn-cancel">Cancel</a>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Create Chit Fund
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById('chitForm').addEventListener('submit', function(e) {
+    const fields = ['plan_name','total_amount','monthly_emi','duration_months','members','risk_level'];
+    const allFilled = fields.every(id => document.getElementById(id).value.trim() !== '');
+
+    if (!allFilled) {
+      e.preventDefault();
+      document.getElementById('formError').style.display = 'flex';
+      return;
+    }
+
+    document.getElementById('formError').style.display = 'none';
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Creating...';
+  });
+</script>
+
+<%- include("partials/footer") %>

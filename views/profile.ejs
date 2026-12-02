@@ -1,0 +1,596 @@
+<%- include("partials/header") %>
+
+<section class="profile-wrapper">
+
+  <!-- PROFILE HERO SECTION -->
+  <div class="profile-hero">
+    <div class="hero-left">
+      <div class="avatar-circle">
+        <span class="avatar-emoji">👤</span>
+        <div class="avatar-badge">✓</div>
+      </div>
+      <div class="hero-info">
+        <h1 class="hero-name"><%= user.name %></h1>
+        <p class="hero-email"><%= user.email || 'user@finassist.in' %></p>
+        <span class="mode-pill mode-<%= (user.user_mode || 'student').toLowerCase() %>">
+          <span class="mode-icon">
+            <% if (user.user_mode === 'student') { %>🎓
+            <% } else if (user.user_mode === 'village') { %>🏡
+            <% } else if (user.user_mode === 'job') { %>💼
+            <% } else { %>🏦<% } %>
+          </span>
+          <%= (user.user_mode || 'student').toUpperCase() %> MODE
+        </span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="profile-strength-card">
+        <div class="strength-header">
+          <span class="strength-icon">📊</span>
+          <p class="strength-label">Profile Strength</p>
+        </div>
+        <div class="strength-value">
+          <h2 class="strength-number">78<span class="strength-percent">%</span></h2>
+          <span class="strength-status">Good</span>
+        </div>
+        <div class="strength-bar-bg">
+          <div class="strength-bar" style="width:78%"></div>
+        </div>
+        <p class="strength-tip">Complete bank verification to reach 100%</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK STATS ROW -->
+  <div class="quick-stats">
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-green">✓</div>
+      <div class="stat-content">
+        <p class="stat-label">Email Verified</p>
+        <p class="stat-value">Active</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-blue">🏦</div>
+      <div class="stat-content">
+        <p class="stat-label">Bank Linked</p>
+        <p class="stat-value"><%= user.bank_name || 'Not Set' %></p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-purple">🔒</div>
+      <div class="stat-content">
+        <p class="stat-label">Security Level</p>
+        <p class="stat-value">High</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-orange">📅</div>
+      <div class="stat-content">
+        <p class="stat-label">Member Since</p>
+        <p class="stat-value">Feb 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE WORKSPACE -->
+  <div class="profile-workspace">
+
+    <!-- TABS NAVIGATION -->
+    <div class="tabs-container">
+      <button class="tab-btn active" onclick="openTab(event,'overview')">
+        <span class="tab-icon">📋</span>
+        <span class="tab-text">Overview</span>
+      </button>
+      <button class="tab-btn" onclick="openTab(event,'personal')">
+        <span class="tab-icon">👤</span>
+        <span class="tab-text">Personal Info</span>
+      </button>
+      <button class="tab-btn" onclick="openTab(event,'bank')">
+        <span class="tab-icon">🏦</span>
+        <span class="tab-text">Banking</span>
+      </button>
+      <button class="tab-btn" onclick="openTab(event,'documents')">
+        <span class="tab-icon">📄</span>
+        <span class="tab-text">Documents</span>
+      </button>
+      <button class="tab-btn" onclick="openTab(event,'security')">
+        <span class="tab-icon">🔐</span>
+        <span class="tab-text">Security</span>
+      </button>
+    </div>
+
+    <form action="/profile/update" method="POST" class="profile-form">
+
+      <!-- OVERVIEW TAB -->
+      <div id="overview" class="tab-content active">
+        <div class="overview-section">
+          <h3 class="section-title">Account Health</h3>
+          <div class="health-grid">
+            <div class="health-card verified">
+              <div class="health-icon">✓</div>
+              <h4>Email Verified</h4>
+              <p>Your email is confirmed and secure</p>
+            </div>
+            <div class="health-card verified">
+              <div class="health-icon">✓</div>
+              <h4>Mobile Verified</h4>
+              <p>OTP verification completed</p>
+            </div>
+            <div class="health-card verified">
+              <div class="health-icon">✓</div>
+              <h4>Bank Account Linked</h4>
+              <p><%= user.bank_name %> • <%= user.ifsc_code %></p>
+            </div>
+            <div class="health-card pending">
+              <div class="health-icon">⏳</div>
+              <h4>KYC Pending</h4>
+              <p>Complete AI verification below</p>
+            </div>
+            
+          </div>
+        </div>
+
+        <div class="overview-section">
+          <h3 class="section-title">Recent Activity</h3>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-dot"></div>
+              <div class="activity-content">
+                <p class="activity-text">Profile updated successfully</p>
+                <p class="activity-time">2 hours ago</p>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot"></div>
+              <div class="activity-content">
+                <p class="activity-text">Logged in from Pimpri, Maharashtra</p>
+                <p class="activity-time">Today at 9:30 AM</p>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot"></div>
+              <div class="activity-content">
+                <p class="activity-text">Bank account linked</p>
+                <p class="activity-time">Yesterday</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>My Chit Funds</h3>
+
+
+
+      <!-- PERSONAL INFO TAB -->
+      <div id="personal" class="tab-content">
+        <h3 class="section-title">Personal Information</h3>
+        <div class="field-grid">
+
+          <div class="field-card editable">
+            <div class="field-header">
+              <span class="field-icon">👤</span>
+              <label class="field-label">Full Name</label>
+            </div>
+            <input type="text" name="name" value="<%= user.name %>" class="field-input" />
+            <span class="field-hint">As per official documents</span>
+          </div>
+
+          <div class="field-card editable">
+            <div class="field-header">
+              <span class="field-icon">🎂</span>
+              <label class="field-label">Age</label>
+            </div>
+            <input type="number" name="age" value="<%= user.age %>" class="field-input" />
+            <span class="field-hint">Must be 18+ for loans</span>
+          </div>
+
+          <div class="field-card editable">
+            <div class="field-header">
+              <span class="field-icon">📱</span>
+              <label class="field-label">Mobile Number</label>
+            </div>
+            <input type="tel" name="mobile" value="<%= user.mobile %>" class="field-input" maxlength="10" />
+            <span class="field-hint">Used for OTP verification</span>
+          </div>
+
+          <div class="field-card locked">
+            <div class="field-header">
+              <span class="field-icon">🆔</span>
+              <label class="field-label">Aadhaar Number</label>
+            </div>
+            <input type="text" value="XXXX-XXXX-<%= user.aadhar.slice(-4) %>" class="field-input" disabled />
+            <span class="field-hint">🔒 Protected by encryption</span>
+          </div>
+
+          <div class="field-card editable">
+            <div class="field-header">
+              <span class="field-icon">📧</span>
+              <label class="field-label">Email Address</label>
+            </div>
+            <input type="email" name="email" value="<%= user.email || 'user@finassist.in' %>" class="field-input" />
+            <span class="field-hint">Primary contact email</span>
+          </div>
+
+          <div class="field-card editable">
+            <div class="field-header">
+              <span class="field-icon">📍</span>
+              <label class="field-label">City</label>
+            </div>
+            <input type="text" name="city" value="<%= user.city || 'Pimpri' %>" class="field-input" />
+            <span class="field-hint">For location-based services</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BANKING TAB -->
+      <div id="bank" class="tab-content">
+        <h3 class="section-title">Banking Details</h3>
+        <div class="field-grid">
+
+          <div class="field-card editable">
+            <div class="field-header">
+              <span class="field-icon">🏦</span>
+              <label class="field-label">Bank Name</label>
+            </div>
+            <input type="text" name="bank_name" value="<%= user.bank_name %>" class="field-input" />
+            <span class="field-hint">Your primary bank</span>
+          </div>
+
+          <div class="field-card locked">
+            <div class="field-header">
+              <span class="field-icon">💳</span>
+              <label class="field-label">Account Number</label>
+            </div>
+            <input type="text" value="XXXXXX<%= user.account_number.slice(-4) %>" class="field-input" disabled />
+            <span class="field-hint">🔒 Last 4 digits shown</span>
+          </div>
+
+          <div class="field-card editable">
+            <div class="field-header">
+              <span class="field-icon">🔐</span>
+              <label class="field-label">IFSC Code</label>
+            </div>
+            <input type="text" name="ifsc_code" value="<%= user.ifsc_code %>" class="field-input" maxlength="11" />
+            <span class="field-hint">11-character bank identifier</span>
+          </div>
+
+          <div class="field-card locked">
+            <div class="field-header">
+              <span class="field-icon">💰</span>
+              <label class="field-label">Account Type</label>
+            </div>
+            <input type="text" value="Savings Account" class="field-input" disabled />
+            <span class="field-hint">Change via your bank</span>
+          </div>
+
+        </div>
+
+        <div class="bank-notice">
+          <div class="notice-icon">ℹ️</div>
+          <div class="notice-content">
+            <h4>Why we need this?</h4>
+            <p>Banking details help us verify your identity and enable direct loan disbursement. All data is encrypted and never shared without consent.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCUMENTS TAB -->
+      <div id="documents" class="tab-content">
+        <h3 class="section-title">Your Documents</h3>
+        <div class="documents-grid">
+          
+          <div class="document-card verified">
+            <div class="doc-icon">🆔</div>
+            <div class="doc-info">
+              <h4>Aadhaar Card</h4>
+              <p>Verified on 3rd Feb 2026</p>
+            </div>
+            <div class="doc-status">✓</div>
+          </div>
+
+          <div class="document-card verified">
+            <div class="doc-icon">🏦</div>
+            <div class="doc-info">
+              <h4>Bank Statement</h4>
+              <p>Verified on 3rd Feb 2026</p>
+            </div>
+            <div class="doc-status">✓</div>
+          </div>
+
+          <div class="document-card pending">
+            <div class="doc-icon">📄</div>
+            <div class="doc-info">
+              <h4>PAN Card</h4>
+              <p>Upload pending</p>
+            </div>
+            <button class="doc-upload-btn">Upload</button>
+          </div>
+
+          <div class="document-card pending">
+            <div class="doc-icon">📸</div>
+            <div class="doc-info">
+              <h4>Selfie for KYC</h4>
+              <p>Not submitted</p>
+            </div>
+            <button class="doc-upload-btn">Capture</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECURITY TAB -->
+      <div id="security" class="tab-content">
+        <h3 class="section-title">Security Settings</h3>
+        
+        <div class="security-grid">
+          <div class="security-card">
+            <div class="security-header">
+              <span class="security-icon">🔑</span>
+              <h4>Password</h4>
+            </div>
+            <p class="security-desc">Last changed 2 days ago</p>
+            <button type="button" class="security-action-btn">Change Password</button>
+          </div>
+
+          <div class="security-card">
+            <div class="security-header">
+              <span class="security-icon">📱</span>
+              <h4>Two-Factor Authentication</h4>
+            </div>
+            <p class="security-desc">SMS-based OTP enabled</p>
+            <button type="button" class="security-action-btn active">Enabled</button>
+          </div>
+
+          <div class="security-card">
+            <div class="security-header">
+              <span class="security-icon">🌍</span>
+              <h4>Login Sessions</h4>
+            </div>
+            <p class="security-desc">1 active session (this device)</p>
+            <button type="button" class="security-action-btn">View All</button>
+          </div>
+
+          <div class="security-card">
+            <div class="security-header">
+              <span class="security-icon">🔔</span>
+              <h4>Security Alerts</h4>
+            </div>
+            <p class="security-desc">Get notified of unusual activity</p>
+            <button type="button" class="security-action-btn active">Enabled</button>
+          </div>
+        </div>
+
+        <div class="security-notice">
+          <div class="notice-icon">🛡️</div>
+          <div class="notice-content">
+            <h4>Your data is safe</h4>
+            <p>We use 256-bit encryption, secure sessions, and never store passwords in plain text. Your sensitive information is masked and accessible only to you.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAVE BUTTON -->
+      <div class="save-section">
+        <button type="submit" class="save-btn">
+          <span class="btn-icon">💾</span>
+          Save Changes
+        </button>
+        <button type="reset" class="reset-btn">Reset</button>
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- AI KYC VERIFICATION CTA -->
+  <div class="kyc-section">
+    <div class="kyc-card">
+      <div class="kyc-left">
+        <div class="kyc-icon">🤖</div>
+        <div class="kyc-content">
+          <h3>Complete AI-Powered KYC</h3>
+          <p>Verify your identity in under 2 minutes using our smart AI system. Unlock higher loan limits and premium features.</p>
+        </div>
+      </div>
+      <button class="kyc-btn">Start Verification</button>
+    </div>
+  </div>
+
+  <!-- LOGOUT SECTION -->
+  <div class="logout-section">
+    <a href="/logout" class="logout-btn">
+      <span class="logout-icon">🚪</span>
+      Logout
+    </a>
+  </div>
+
+</section>
+
+<script>
+// Tab switching function
+function openTab(evt, tabId) {
+  // Hide all tab contents
+  document.querySelectorAll('.tab-content').forEach(content => {
+    content.classList.remove('active');
+  });
+  
+  // Remove active class from all tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  
+  // Show selected tab
+  document.getElementById(tabId).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+
+// Animate profile strength bar on load
+window.addEventListener('load', () => {
+  const bar = document.querySelector('.strength-bar');
+  if (bar) {
+    setTimeout(() => {
+      bar.style.transition = 'width 1.5s ease-out';
+    }, 100);
+  }
+});
+
+// Form validation
+const form = document.querySelector('.profile-form');
+if (form) {
+  form.addEventListener('submit', (e) => {
+    const mobile = document.querySelector('input[name="mobile"]');
+    if (mobile && mobile.value.length !== 10) {
+      e.preventDefault();
+      alert('Mobile number must be 10 digits');
+      mobile.focus();
+    }
+  });
+}
+</script>
+
+<section class="enrolled-chits-section">
+  
+  <!-- SECTION HEADER -->
+  <div class="enrolled-header">
+    <div class="header-left">
+      <h2 class="enrolled-title">My Enrolled Chit Funds</h2>
+      <p class="enrolled-subtitle">
+        <%= enrolledChits && enrolledChits.length > 0 
+            ? `You are part of ${enrolledChits.length} chit ${enrolledChits.length === 1 ? 'fund' : 'funds'}` 
+            : 'Start your savings journey by joining a chit fund' %>
+      </p>
+    </div>
+    <% if (enrolledChits && enrolledChits.length > 0) { %>
+      <div class="header-right">
+        <a href="/chitfunds" class="explore-more-btn">
+          <span class="btn-icon">🔍</span>
+          Explore More
+        </a>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- ENROLLED CHITS GRID -->
+  <% if (enrolledChits && enrolledChits.length > 0) { %>
+    
+    <div class="enrolled-grid">
+      <% enrolledChits.forEach((chit, index) => { 
+        // Generate dummy data for demo purposes
+        const currentMonth = Math.floor(Math.random() * chit.duration_months) + 1;
+        const progressPercentage = (currentMonth / chit.duration_months) * 100;
+        const isPaid = Math.random() > 0.3; // 70% chance of being paid
+        const daysUntilDue = Math.floor(Math.random() * 15) + 1;
+      %>
+        
+        <div class="enrolled-card">
+          
+          <!-- Card Status Badge -->
+          <div class="card-status-badge <%= isPaid ? 'paid' : 'pending' %>">
+            <%= isPaid ? '✓ Paid' : '⏳ Due' %>
+          </div>
+
+          <!-- Card Header -->
+          <div class="enrolled-card-header">
+            <h3 class="chit-plan-name"><%= chit.plan_name %></h3>
+            <div class="chit-amount-display">
+              <span class="amount-label">Total Pool</span>
+              <span class="amount-value">₹<%= chit.total_amount.toLocaleString('en-IN') %></span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="chit-progress-section">
+            <div class="progress-info">
+              <span class="progress-label">Progress</span>
+              <span class="progress-month">Month <%= currentMonth %>/<%= chit.duration_months %></span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" style="width: <%= progressPercentage %>%"></div>
+            </div>
+          </div>
+
+          <!-- Key Details -->
+          <div class="chit-key-details">
+            <div class="detail-row">
+              <span class="detail-icon">💰</span>
+              <div class="detail-content">
+                <span class="detail-label">Monthly Contribution</span>
+                <span class="detail-value">₹<%= chit.monthly_emi.toLocaleString('en-IN') %></span>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-icon">📅</span>
+              <div class="detail-content">
+                <span class="detail-label">Duration</span>
+                <span class="detail-value"><%= chit.duration_months %> Months</span>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-icon">🎯</span>
+              <div class="detail-content">
+                <span class="detail-label">Your Turn</span>
+                <span class="detail-value">Month <%= Math.floor(Math.random() * chit.duration_months) + 1 %></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Status -->
+          <div class="payment-status-section">
+            <% if (isPaid) { %>
+              <div class="payment-status paid">
+                <span class="status-icon">✓</span>
+                <span class="status-text">This month's payment is completed</span>
+              </div>
+            <% } else { %>
+              <div class="payment-status pending">
+                <span class="status-icon">⏰</span>
+                <span class="status-text">Payment due in <%= daysUntilDue %> days</span>
+              </div>
+            <% } %>
+          </div>
+
+          <!-- Card Footer Actions -->
+          <div class="enrolled-card-footer">
+            <button class="card-action-btn primary">
+              <span class="btn-icon">💳</span>
+              <% if (isPaid) { %>
+                View Receipt
+              <% } else { %>
+                Pay Now
+              <% } %>
+            </button>
+            <button class="card-action-btn secondary">
+              <span class="btn-icon">📊</span>
+              Details
+            </button>
+          </div>
+
+        </div>
+
+      <% }) %>
+    </div>
+
+  <% } else { %>
+
+    <!-- EMPTY STATE -->
+    <div class="enrolled-empty-state">
+      <div class="empty-icon">🪙</div>
+      <h3 class="empty-title">No Chit Funds Yet</h3>
+      <p class="empty-text">You haven't enrolled in any chit funds. Start your savings journey by joining a plan that fits your goals.</p>
+      <a href="/chitfunds" class="empty-cta-btn">
+        <span class="btn-icon">🔍</span>
+        Browse Chit Funds
+      </a>
+    </div>
+
+  <% } %>
+
+</section>
+
+<%- include("partials/footer") %>

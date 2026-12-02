@@ -1,0 +1,372 @@
+<%- include("partials/header") %>
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="dashboard-sidebar">
+    
+    <!-- Logo -->
+    <div class="sidebar-header">
+      <div class="logo-container">
+        <span class="logo-icon">💰</span>
+        <h2 class="logo-text">FinAssist</h2>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="sidebar-nav">
+      <a href="/dashboard?mode=<%= mode %>" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a href="/loans" class="nav-item">
+        <span class="nav-icon">🏦</span>
+        <span class="nav-text">Loans</span>
+      </a>
+      <a href="/investments" class="nav-item">
+        <span class="nav-icon">📈</span>
+        <span class="nav-text">Investments</span>
+      </a>
+      <a href="/chitfunds" class="nav-item">
+        <span class="nav-icon">🪙</span>
+        <span class="nav-text">Chit Funds</span>
+      </a>
+      <a href="/calculators" class="nav-item">
+        <span class="nav-icon">🧮</span>
+        <span class="nav-text">Calculators</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <a href="/profile" class="profile-link">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-info">
+          <span class="profile-name"><%= name.split(' ')[0] %></span>
+          <span class="profile-mode">
+            <% if(mode === "village"){ %>Village Mode
+            <% } else if(mode === "student"){ %>Student Mode
+            <% } else if(mode === "job"){ %>Professional Mode
+            <% } else if(mode === "loan"){ %>Loan Seeker
+            <% } %>
+          </span>
+        </div>
+      </a>
+      <a href="/logout" class="logout-btn">
+        <span class="logout-icon">🚪</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- Top Bar -->
+    <div class="dashboard-topbar">
+      <div class="topbar-left">
+        <h1 class="dashboard-greeting">
+          Good <%= new Date().getHours() < 12 ? 'Morning' : new Date().getHours() < 18 ? 'Afternoon' : 'Evening' %>, <%= name.split(' ')[0] %>! 👋
+        </h1>
+        <p class="dashboard-tagline">
+          <% if(mode === "village"){ %>
+            Simplified financial tools designed for everyone
+          <% } else if(mode === "student"){ %>
+            Smart savings and budgeting for students
+          <% } else if(mode === "job"){ %>
+            Investment and tax planning for professionals
+          <% } else if(mode === "loan"){ %>
+            Find the best loans with smart comparisons
+          <% } else { %>
+            Your personalized financial assistant
+          <% } %>
+        </p>
+      </div>
+      <div class="topbar-right">
+        <div class="mode-badge mode-<%= mode %>">
+          <span class="mode-icon">
+            <% if(mode === "village"){ %>🏡
+            <% } else if(mode === "student"){ %>🎓
+            <% } else if(mode === "job"){ %>💼
+            <% } else if(mode === "loan"){ %>🏦
+            <% } %>
+          </span>
+          <span class="mode-text">
+            <% if(mode === "village"){ %>Village Mode
+            <% } else if(mode === "student"){ %>Student Mode
+            <% } else if(mode === "job"){ %>Professional
+            <% } else if(mode === "loan"){ %>Loan Seeker
+            <% } %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <section class="quick-actions-section">
+      <h2 class="section-title">Quick Actions</h2>
+      <div class="quick-actions-grid">
+        
+        <a href="/calculators" class="action-card">
+          <div class="action-icon">🧮</div>
+          <div class="action-content">
+            <h3 class="action-title">Calculators</h3>
+            <p class="action-desc">EMI, SIP & savings tools</p>
+          </div>
+          <span class="action-arrow">→</span>
+        </a>
+
+        <a href="/loans" class="action-card">
+          <div class="action-icon">🏦</div>
+          <div class="action-content">
+            <h3 class="action-title">Explore Loans</h3>
+            <p class="action-desc">Compare interest rates</p>
+          </div>
+          <span class="action-arrow">→</span>
+        </a>
+
+        <a href="/chitfunds" class="action-card">
+          <div class="action-icon">🪙</div>
+          <div class="action-content">
+            <h3 class="action-title">Chit Funds</h3>
+            <p class="action-desc">Join savings groups</p>
+          </div>
+          <span class="action-arrow">→</span>
+        </a>
+
+        <a href="/investments" class="action-card">
+          <div class="action-icon">📈</div>
+          <div class="action-content">
+            <h3 class="action-title">Investments</h3>
+            <p class="action-desc">Grow your wealth</p>
+          </div>
+          <span class="action-arrow">→</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Mode-Specific Widgets -->
+    <section class="widgets-section">
+      <h2 class="section-title">Personalized for You</h2>
+      <div class="widgets-grid">
+
+        <!-- STUDENT MODE WIDGETS -->
+        <% if(mode === "student"){ %>
+          
+          <div class="widget-card highlight">
+            <div class="widget-icon">💰</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Monthly Budget</h3>
+              <p class="widget-desc">Track your spending and stay on budget</p>
+              <div class="widget-stat">
+                <span class="stat-label">This month</span>
+                <span class="stat-value">₹9,200 / ₹15,000</span>
+              </div>
+              <div class="widget-progress">
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 61%"></div>
+                </div>
+                <span class="progress-text">61% spent</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-icon">🎯</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Savings Goal</h3>
+              <p class="widget-desc">Save ₹20/day challenge</p>
+              <div class="widget-stat">
+                <span class="stat-label">Current savings</span>
+                <span class="stat-value">₹1,240 / ₹2,000</span>
+              </div>
+              <button class="widget-btn">View Details</button>
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-icon">🎓</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Scholarships</h3>
+              <p class="widget-desc">3 new scholarships available</p>
+              <button class="widget-btn">Explore</button>
+            </div>
+          </div>
+
+        <% } %>
+
+        <!-- VILLAGE MODE WIDGETS -->
+        <% if(mode === "village"){ %>
+          
+          <div class="widget-card highlight">
+            <div class="widget-icon">🏛️</div>
+            <div class="widget-content">
+              <h3 class="widget-title">सरकारी योजनाएं</h3>
+              <p class="widget-desc">PM-KISAN, Ayushman Bharat and more</p>
+              <button class="widget-btn">View Schemes</button>
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-icon">🤝</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Chit Fund Planner</h3>
+              <p class="widget-desc">Understand community savings</p>
+              <button class="widget-btn">Learn More</button>
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-icon">🏦</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Banking Made Simple</h3>
+              <p class="widget-desc">Check balance, mini statement</p>
+              <button class="widget-btn">Access</button>
+            </div>
+          </div>
+
+        <% } %>
+
+        <!-- JOB MODE WIDGETS -->
+        <% if(mode === "job"){ %>
+          
+          <div class="widget-card highlight">
+            <div class="widget-icon">💼</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Salary Breakdown</h3>
+              <p class="widget-desc">View your take-home and deductions</p>
+              <div class="widget-stat">
+                <span class="stat-label">Take Home</span>
+                <span class="stat-value">₹55,000</span>
+              </div>
+              <button class="widget-btn">View Details</button>
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-icon">📈</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Investment Portfolio</h3>
+              <p class="widget-desc">Track your mutual funds & stocks</p>
+              <div class="widget-stat">
+                <span class="stat-label">Current value</span>
+                <span class="stat-value green">₹2,78,500 ↑</span>
+              </div>
+              <button class="widget-btn">Manage</button>
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-icon">🧾</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Tax Planning</h3>
+              <p class="widget-desc">80C deduction tracker</p>
+              <div class="widget-stat">
+                <span class="stat-label">Used / Limit</span>
+                <span class="stat-value">₹90,000 / ₹1,50,000</span>
+              </div>
+              <button class="widget-btn">Optimize</button>
+            </div>
+          </div>
+
+        <% } %>
+
+        <!-- LOAN MODE WIDGETS -->
+        <% if(mode === "loan"){ %>
+          
+          <div class="widget-card highlight">
+            <div class="widget-icon">⭐</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Your Credit Score</h3>
+              <p class="widget-desc">Check your loan eligibility</p>
+              <div class="widget-stat">
+                <span class="stat-label">Current score</span>
+                <span class="stat-value">725 / 900</span>
+              </div>
+              <button class="widget-btn">View Report</button>
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-icon">⚠️</div>
+            <div class="widget-content">
+              <h3 class="widget-title">EMI Risk Checker</h3>
+              <p class="widget-desc">Know if your EMI is safe</p>
+              <button class="widget-btn">Check Now</button>
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-icon">🏦</div>
+            <div class="widget-content">
+              <h3 class="widget-title">Loan Applications</h3>
+              <p class="widget-desc">Track your applications</p>
+              <div class="widget-stat">
+                <span class="stat-label">Active</span>
+                <span class="stat-value">2 applications</span>
+              </div>
+              <button class="widget-btn">View</button>
+            </div>
+          </div>
+
+        <% } %>
+
+      </div>
+    </section>
+
+    <!-- Financial Literacy Section -->
+    <section class="learning-section">
+      <div class="learning-header">
+        <div class="learning-header-content">
+          <h2 class="section-title">Financial Literacy</h2>
+          <p class="section-subtitle">Learn the basics of money management</p>
+        </div>
+        <a href="#" class="view-all-link">View All →</a>
+      </div>
+      <div class="learning-grid">
+        
+        <div class="learning-card">
+          <div class="learning-emoji">💳</div>
+          <h4 class="learning-title">Credit Cards 101</h4>
+          <p class="learning-desc">How credit works and tips to use it wisely</p>
+          <div class="learning-progress">
+            <div class="progress-bar-small">
+              <div class="progress-fill-small" style="width: 40%"></div>
+            </div>
+            <span class="progress-text-small">40% complete</span>
+          </div>
+        </div>
+
+        <div class="learning-card">
+          <div class="learning-emoji">📈</div>
+          <h4 class="learning-title">Start Investing</h4>
+          <p class="learning-desc">Basics of mutual funds and SIPs</p>
+          <div class="learning-progress">
+            <div class="progress-bar-small">
+              <div class="progress-fill-small" style="width: 0%"></div>
+            </div>
+            <span class="progress-text-small">Not started</span>
+          </div>
+        </div>
+
+        <div class="learning-card">
+          <div class="learning-emoji">💰</div>
+          <h4 class="learning-title">Budgeting Basics</h4>
+          <p class="learning-desc">50-30-20 rule for smart money management</p>
+          <div class="learning-progress">
+            <div class="progress-bar-small">
+              <div class="progress-fill-small" style="width: 100%"></div>
+            </div>
+            <span class="progress-text-small">Completed</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<%- include("partials/footer") %>

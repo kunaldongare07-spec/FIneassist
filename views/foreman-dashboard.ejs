@@ -1,0 +1,342 @@
+<%- include("partials/header") %>
+
+<section class="foreman-dashboard-wrapper">
+
+  <!-- DASHBOARD HEADER -->
+  <div class="dashboard-header">
+    <div class="header-left">
+      <h1 class="dashboard-title">Foreman Dashboard</h1>
+      <p class="dashboard-subtitle">Manage your chit funds and track your trust score</p>
+    </div>
+    <div class="header-right">
+      <div class="trust-score-badge">
+        <div class="score-icon">⭐</div>
+        <div class="score-content">
+          <span class="score-label">Trust Score</span>
+          <span class="score-value">
+            <%= trustScore || 8 %><span class="score-max">/10</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS OVERVIEW -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div class="stat-content">
+        <span class="stat-label">Total Chits Created</span>
+        <h3 class="stat-value"><%= totalCreated %></h3>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔄</div>
+      <div class="stat-content">
+        <span class="stat-label">Ongoing Chits</span>
+        <h3 class="stat-value"><%= ongoing.length %></h3>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✓</div>
+      <div class="stat-content">
+        <span class="stat-label">Completed Chits</span>
+        <h3 class="stat-value"><%= completed.length %></h3>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-content">
+        <span class="stat-label">Pending Fill-Up</span>
+        <h3 class="stat-value"><%= pendingFillup ? pendingFillup.length : 0 %></h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST SCORE SECTION -->
+  <div class="trust-score-section">
+    <div class="trust-score-card">
+      <div class="trust-header">
+        <h2 class="section-title">Your Trust Score</h2>
+        <p class="section-subtitle">Based on successfully completed chit funds and member satisfaction</p>
+      </div>
+
+      <div class="trust-body">
+        <div class="trust-visual">
+          <div class="trust-circle">
+            <svg viewBox="0 0 100 100" class="trust-svg">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="<%= (trustScore || 8) >= 7 ? '#10b981' : (trustScore || 8) >= 4 ? '#f59e0b' : '#ef4444' %>" 
+                      stroke-width="8" stroke-dasharray="283" 
+                      stroke-dashoffset="<%= 283 - (283 * ((trustScore || 8) / 10)) %>" 
+                      stroke-linecap="round" transform="rotate(-90 50 50)"/>
+            </svg>
+            <div class="trust-number"><%= trustScore || 8 %></div>
+          </div>
+        </div>
+
+        <div class="trust-details">
+          <div class="trust-bar-container">
+            <div class="trust-bar">
+              <div class="trust-fill" style="width: <%= ((trustScore || 8) / 10) * 100 %>%"></div>
+            </div>
+            <div class="trust-markers">
+              <span class="marker">0</span>
+              <span class="marker">4</span>
+              <span class="marker">7</span>
+              <span class="marker">10</span>
+            </div>
+          </div>
+
+          <div class="trust-status <%= (trustScore || 8) >= 7 ? 'excellent' : (trustScore || 8) >= 4 ? 'good' : 'poor' %>">
+            <div class="status-icon">
+              <%= (trustScore || 8) >= 7 ? '🌟' : (trustScore || 8) >= 4 ? '👍' : '⚠️' %>
+            </div>
+            <div class="status-content">
+              <h4 class="status-title">
+                <%= (trustScore || 8) >= 7 ? 'Excellent Trust Level' : (trustScore || 8) >= 4 ? 'Good Trust Level' : 'Needs Improvement' %>
+              </h4>
+              <p class="status-desc">
+                <%= (trustScore || 8) >= 7 
+                    ? 'You are highly trusted. Members prefer joining your chit funds.' 
+                    : (trustScore || 8) >= 4 
+                    ? 'You have good credibility. Keep completing chits on time to improve further.' 
+                    : 'Complete more chit funds successfully to build trust with members.' %>
+              </p>
+            </div>
+          </div>
+
+          <div class="trust-factors">
+            <div class="factor-item">
+              <span class="factor-label">Completed Chits</span>
+              <span class="factor-value"><%= completed.length %></span>
+            </div>
+            <div class="factor-item">
+              <span class="factor-label">Success Rate</span>
+              <span class="factor-value">
+                <%= totalCreated > 0 ? Math.round((completed.length / totalCreated) * 100) : 0 %>%
+              </span>
+            </div>
+            <div class="factor-item">
+              <span class="factor-label">Member Satisfaction</span>
+              <span class="factor-value">4.2/5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE NEW CHIT CTA -->
+  <div class="create-chit-section">
+    <div class="create-chit-card">
+      <div class="create-left">
+        <div class="create-icon">➕</div>
+        <div class="create-content">
+          <h3>Create New Chit Fund</h3>
+          <p>Set up a new chit fund plan and start inviting members</p>
+        </div>
+      </div>
+      <div class="create-right">
+        <a href="/create-chit" class="create-btn">
+          <span class="btn-icon">🪙</span>
+          <span class="btn-text">Create Chit Fund</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENDING FILL-UP CHITS -->
+  <% if (pendingFillup && pendingFillup.length > 0) { %>
+  <div class="chits-section">
+    <div class="section-header">
+      <h2 class="section-title">⏳ Pending Fill-Up</h2>
+      <p class="section-subtitle">These chit funds need more members before they can start</p>
+    </div>
+
+    <div class="chits-grid">
+      <% pendingFillup.forEach(chit => { 
+        const filledMembers = chit.current_members || Math.floor(chit.members * 0.6);
+        const remainingSeats = chit.members - filledMembers;
+        const fillPercentage = (filledMembers / chit.members) * 100;
+      %>
+        <div class="chit-card pending">
+          <div class="card-badge pending">Pending Fill-Up</div>
+          
+          <div class="card-header">
+            <h3 class="chit-name"><%= chit.plan_name %></h3>
+            <p class="chit-amount">₹<%= chit.total_amount.toLocaleString('en-IN') %></p>
+          </div>
+
+          <div class="card-body">
+            <div class="members-progress">
+              <div class="progress-header">
+                <span class="progress-label">Members Filled</span>
+                <span class="progress-count"><%= filledMembers %>/<%= chit.members %></span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: <%= fillPercentage %>%"></div>
+              </div>
+              <p class="progress-text">
+                <strong><%= remainingSeats %> seats remaining</strong>
+              </p>
+            </div>
+
+            <div class="chit-details">
+              <div class="detail-item">
+                <span class="detail-icon">💰</span>
+                <span class="detail-text">₹<%= chit.monthly_emi.toLocaleString('en-IN') %>/month</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon">📅</span>
+                <span class="detail-text"><%= chit.duration_months %> months</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button class="action-btn">
+              <span class="btn-icon">👥</span>
+              Invite Members
+            </button>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <% } %>
+
+  <!-- ONGOING CHIT FUNDS -->
+  <% if (ongoing.length > 0) { %>
+  <div class="chits-section">
+    <div class="section-header">
+      <h2 class="section-title">🔄 Ongoing Chit Funds</h2>
+      <p class="section-subtitle">Active chit funds currently in progress</p>
+    </div>
+
+    <div class="chits-grid">
+      <% ongoing.forEach((chit, index) => { 
+        const currentMonth = Math.floor(Math.random() * chit.duration_months) + 1;
+        const progressPercentage = (currentMonth / chit.duration_months) * 100;
+      %>
+        <div class="chit-card ongoing">
+          <div class="card-badge ongoing">Active</div>
+          
+          <div class="card-header">
+            <h3 class="chit-name"><%= chit.plan_name %></h3>
+            <p class="chit-amount">₹<%= chit.total_amount.toLocaleString('en-IN') %></p>
+          </div>
+
+          <div class="card-body">
+            <div class="chit-progress">
+              <div class="progress-header">
+                <span class="progress-label">Progress</span>
+                <span class="progress-count">Month <%= currentMonth %>/<%= chit.duration_months %></span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill ongoing" style="width: <%= progressPercentage %>%"></div>
+              </div>
+            </div>
+
+            <div class="chit-details">
+              <div class="detail-item">
+                <span class="detail-icon">👥</span>
+                <span class="detail-text"><%= chit.members %> Members</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon">💰</span>
+                <span class="detail-text">₹<%= chit.monthly_emi.toLocaleString('en-IN') %>/month</span>
+              </div>
+            </div>
+
+            <div class="next-payout">
+              <span class="payout-icon">📅</span>
+              <span class="payout-text">Next payout: <%= ['5th', '10th', '15th', '20th'][index % 4] %> of this month</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <a href="/chitfunds" class="action-btn">
+            <span class="btn-icon">👁️</span>
+            View Details
+            </a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <% } %>
+
+  <!-- COMPLETED CHIT FUNDS -->
+  <% if (completed.length > 0) { %>
+  <div class="chits-section">
+    <div class="section-header">
+      <h2 class="section-title">✓ Completed Chit Funds</h2>
+      <p class="section-subtitle">Successfully completed chit funds that contributed to your trust score</p>
+    </div>
+
+    <div class="chits-grid">
+      <% completed.forEach(chit => { %>
+        <div class="chit-card completed">
+          <div class="card-badge completed">
+            <span class="badge-icon">✓</span>
+            Completed
+          </div>
+          
+          <div class="card-header">
+            <h3 class="chit-name"><%= chit.plan_name %></h3>
+            <p class="chit-amount">₹<%= chit.total_amount.toLocaleString('en-IN') %></p>
+          </div>
+
+          <div class="card-body">
+            <div class="completion-info">
+              <div class="completion-icon">🎉</div>
+              <p class="completion-text">Successfully completed all <%= chit.duration_months %> months</p>
+            </div>
+
+            <div class="chit-details">
+              <div class="detail-item">
+                <span class="detail-icon">👥</span>
+                <span class="detail-text"><%= chit.members %> Members</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon">⭐</span>
+                <span class="detail-text">+<%= Math.floor(Math.random() * 3) + 1 %> Trust Points</span>
+              </div>
+            </div>
+
+            <div class="member-feedback">
+              <div class="feedback-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-text">4.2/5 from members</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button class="action-btn secondary">
+              <span class="btn-icon">📊</span>
+              View Report
+            </button>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <% } %>
+
+  <!-- EMPTY STATE (if no chits at all) -->
+  <% if (totalCreated === 0) { %>
+  <div class="empty-state">
+    <div class="empty-icon">🪙</div>
+    <h3>No Chit Funds Yet</h3>
+    <p>Create your first chit fund to start building your trust score</p>
+    <a href="/create-chit" class="empty-cta-btn">
+      Create Your First Chit Fund
+    </a>
+  </div>
+  <% } %>
+
+</section>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,532 @@
+<%- include("partials/header") %>
+
+<div class="calculators-wrapper">
+
+  <!-- PAGE HEADER -->
+  <div class="calculators-header">
+    <div class="header-content">
+      <h1 class="page-title">Financial Calculators</h1>
+      <p class="page-subtitle">Smart tools to plan your finances and make informed decisions</p>
+    </div>
+    <div class="header-icon">🧮</div>
+  </div>
+
+  <!-- CALCULATORS GRID -->
+  <div class="calculators-grid">
+
+    <!-- ========================================
+         CALCULATOR 1: EMI CALCULATOR
+    ======================================== -->
+    <div class="calculator-card" id="emi-calculator">
+      <div class="calculator-header">
+        <div class="calc-icon">💳</div>
+        <div class="calc-title-section">
+          <h2 class="calc-title">EMI Calculator</h2>
+          <p class="calc-desc">Calculate your monthly loan repayment amount</p>
+        </div>
+      </div>
+
+      <div class="calculator-body">
+        <!-- Inputs -->
+        <div class="input-group">
+          <label class="input-label">Loan Amount (₹)</label>
+          <input type="number" id="emi-loan-amount" class="calc-input" value="500000" min="10000" max="10000000" step="10000">
+          <input type="range" id="emi-loan-slider" class="calc-slider" value="500000" min="10000" max="10000000" step="10000">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Interest Rate (% per annum)</label>
+          <input type="number" id="emi-interest" class="calc-input" value="10.5" min="1" max="30" step="0.1">
+          <input type="range" id="emi-interest-slider" class="calc-slider" value="10.5" min="1" max="30" step="0.1">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Loan Tenure (Months)</label>
+          <input type="number" id="emi-tenure" class="calc-input" value="36" min="6" max="360" step="6">
+          <input type="range" id="emi-tenure-slider" class="calc-slider" value="36" min="6" max="360" step="6">
+        </div>
+
+        <!-- Results -->
+        <div class="results-section">
+          <div class="result-card primary">
+            <span class="result-label">Monthly EMI</span>
+            <h3 class="result-value" id="emi-result">₹16,134</h3>
+          </div>
+
+          <div class="result-breakdown">
+            <div class="breakdown-row">
+              <span class="breakdown-label">Principal Amount</span>
+              <span class="breakdown-value" id="emi-principal">₹5,00,000</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="breakdown-label">Total Interest</span>
+              <span class="breakdown-value" id="emi-interest-total">₹80,824</span>
+            </div>
+            <div class="breakdown-row total">
+              <span class="breakdown-label">Total Payment</span>
+              <span class="breakdown-value" id="emi-total">₹5,80,824</span>
+            </div>
+          </div>
+
+          <!-- Chart -->
+          <div class="chart-container">
+            <canvas id="emi-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         CALCULATOR 2: SIP CALCULATOR
+    ======================================== -->
+    <div class="calculator-card" id="sip-calculator">
+      <div class="calculator-header">
+        <div class="calc-icon">📈</div>
+        <div class="calc-title-section">
+          <h2 class="calc-title">SIP Calculator</h2>
+          <p class="calc-desc">Calculate returns on your systematic investment plan</p>
+        </div>
+      </div>
+
+      <div class="calculator-body">
+        <!-- Inputs -->
+        <div class="input-group">
+          <label class="input-label">Monthly Investment (₹)</label>
+          <input type="number" id="sip-amount" class="calc-input" value="5000" min="500" max="100000" step="500">
+          <input type="range" id="sip-amount-slider" class="calc-slider" value="5000" min="500" max="100000" step="500">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Expected Return Rate (% per annum)</label>
+          <input type="number" id="sip-return" class="calc-input" value="12" min="1" max="30" step="0.5">
+          <input type="range" id="sip-return-slider" class="calc-slider" value="12" min="1" max="30" step="0.5">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Investment Period (Years)</label>
+          <input type="number" id="sip-tenure" class="calc-input" value="10" min="1" max="40" step="1">
+          <input type="range" id="sip-tenure-slider" class="calc-slider" value="10" min="1" max="40" step="1">
+        </div>
+
+        <!-- Results -->
+        <div class="results-section">
+          <div class="result-card primary">
+            <span class="result-label">Maturity Value</span>
+            <h3 class="result-value" id="sip-maturity">₹11,45,926</h3>
+          </div>
+
+          <div class="result-breakdown">
+            <div class="breakdown-row">
+              <span class="breakdown-label">Total Investment</span>
+              <span class="breakdown-value" id="sip-invested">₹6,00,000</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="breakdown-label">Estimated Returns</span>
+              <span class="breakdown-value gain" id="sip-returns">₹5,45,926</span>
+            </div>
+            <div class="breakdown-row total">
+              <span class="breakdown-label">Total Value</span>
+              <span class="breakdown-value" id="sip-total">₹11,45,926</span>
+            </div>
+          </div>
+
+          <!-- Chart -->
+          <div class="chart-container">
+            <canvas id="sip-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         CALCULATOR 3: COMPOUND INTEREST CALCULATOR
+    ======================================== -->
+    <div class="calculator-card" id="compound-calculator">
+      <div class="calculator-header">
+        <div class="calc-icon">💰</div>
+        <div class="calc-title-section">
+          <h2 class="calc-title">Compound Interest</h2>
+          <p class="calc-desc">See how your savings grow with compound interest</p>
+        </div>
+      </div>
+
+      <div class="calculator-body">
+        <!-- Inputs -->
+        <div class="input-group">
+          <label class="input-label">Principal Amount (₹)</label>
+          <input type="number" id="compound-principal" class="calc-input" value="100000" min="1000" max="10000000" step="1000">
+          <input type="range" id="compound-principal-slider" class="calc-slider" value="100000" min="1000" max="10000000" step="1000">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Interest Rate (% per annum)</label>
+          <input type="number" id="compound-rate" class="calc-input" value="8" min="1" max="20" step="0.5">
+          <input type="range" id="compound-rate-slider" class="calc-slider" value="8" min="1" max="20" step="0.5">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Time Period (Years)</label>
+          <input type="number" id="compound-time" class="calc-input" value="5" min="1" max="30" step="1">
+          <input type="range" id="compound-time-slider" class="calc-slider" value="5" min="1" max="30" step="1">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Compounding Frequency</label>
+          <select id="compound-frequency" class="calc-select">
+            <option value="1">Yearly</option>
+            <option value="2">Half-Yearly</option>
+            <option value="4" selected>Quarterly</option>
+            <option value="12">Monthly</option>
+            <option value="365">Daily</option>
+          </select>
+        </div>
+
+        <!-- Results -->
+        <div class="results-section">
+          <div class="result-card primary">
+            <span class="result-label">Maturity Amount</span>
+            <h3 class="result-value" id="compound-maturity">₹1,48,594</h3>
+          </div>
+
+          <div class="result-breakdown">
+            <div class="breakdown-row">
+              <span class="breakdown-label">Principal Amount</span>
+              <span class="breakdown-value" id="compound-principal-result">₹1,00,000</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="breakdown-label">Total Interest Earned</span>
+              <span class="breakdown-value gain" id="compound-interest">₹48,594</span>
+            </div>
+            <div class="breakdown-row total">
+              <span class="breakdown-label">Total Value</span>
+              <span class="breakdown-value" id="compound-total">₹1,48,594</span>
+            </div>
+          </div>
+
+          <!-- Chart -->
+          <div class="chart-container">
+            <canvas id="compound-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         CALCULATOR 4: LOAN ELIGIBILITY CALCULATOR
+    ======================================== -->
+    <div class="calculator-card" id="eligibility-calculator">
+      <div class="calculator-header">
+        <div class="calc-icon">🏦</div>
+        <div class="calc-title-section">
+          <h2 class="calc-title">Loan Eligibility</h2>
+          <p class="calc-desc">Check how much loan you can get based on your income</p>
+        </div>
+      </div>
+
+      <div class="calculator-body">
+        <!-- Inputs -->
+        <div class="input-group">
+          <label class="input-label">Monthly Income (₹)</label>
+          <input type="number" id="eligibility-income" class="calc-input" value="50000" min="10000" max="500000" step="5000">
+          <input type="range" id="eligibility-income-slider" class="calc-slider" value="50000" min="10000" max="500000" step="5000">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Existing EMI (₹)</label>
+          <input type="number" id="eligibility-emi" class="calc-input" value="5000" min="0" max="100000" step="1000">
+          <input type="range" id="eligibility-emi-slider" class="calc-slider" value="5000" min="0" max="100000" step="1000">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Interest Rate (% per annum)</label>
+          <input type="number" id="eligibility-rate" class="calc-input" value="10.5" min="8" max="18" step="0.5">
+          <input type="range" id="eligibility-rate-slider" class="calc-slider" value="10.5" min="8" max="18" step="0.5">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Loan Tenure (Years)</label>
+          <input type="number" id="eligibility-tenure" class="calc-input" value="5" min="1" max="30" step="1">
+          <input type="range" id="eligibility-tenure-slider" class="calc-slider" value="5" min="1" max="30" step="1">
+        </div>
+
+        <!-- Results -->
+        <div class="results-section">
+          <div class="result-card primary">
+            <span class="result-label">Max Loan Eligible</span>
+            <h3 class="result-value" id="eligibility-loan">₹15,75,000</h3>
+          </div>
+
+          <div class="result-breakdown">
+            <div class="breakdown-row">
+              <span class="breakdown-label">Monthly Income</span>
+              <span class="breakdown-value" id="eligibility-income-result">₹50,000</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="breakdown-label">Available for EMI (50%)</span>
+              <span class="breakdown-value" id="eligibility-available">₹25,000</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="breakdown-label">Existing EMI</span>
+              <span class="breakdown-value" id="eligibility-existing">₹5,000</span>
+            </div>
+            <div class="breakdown-row total">
+              <span class="breakdown-label">New EMI Capacity</span>
+              <span class="breakdown-value" id="eligibility-capacity">₹20,000</span>
+            </div>
+          </div>
+
+          <!-- Eligibility Status -->
+          <div class="eligibility-status">
+            <div class="status-icon">✓</div>
+            <div class="status-content">
+              <h4 class="status-title">Good Eligibility</h4>
+              <p class="status-text">You can afford this loan comfortably with your current income</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+<script>
+// ========================================
+// EMI CALCULATOR
+// ========================================
+const emiInputs = {
+  loan: document.getElementById('emi-loan-amount'),
+  loanSlider: document.getElementById('emi-loan-slider'),
+  interest: document.getElementById('emi-interest'),
+  interestSlider: document.getElementById('emi-interest-slider'),
+  tenure: document.getElementById('emi-tenure'),
+  tenureSlider: document.getElementById('emi-tenure-slider')
+};
+
+let emiChart = null;
+
+function calculateEMI() {
+  const P = parseFloat(emiInputs.loan.value);
+  const R = parseFloat(emiInputs.interest.value) / (12 * 100);
+  const N = parseFloat(emiInputs.tenure.value);
+  
+  const EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+  const totalPayment = EMI * N;
+  const totalInterest = totalPayment - P;
+  
+  document.getElementById('emi-result').textContent = '₹' + Math.round(EMI).toLocaleString('en-IN');
+  document.getElementById('emi-principal').textContent = '₹' + P.toLocaleString('en-IN');
+  document.getElementById('emi-interest-total').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+  document.getElementById('emi-total').textContent = '₹' + Math.round(totalPayment).toLocaleString('en-IN');
+  
+  updateEMIChart(P, totalInterest);
+}
+
+function updateEMIChart(principal, interest) {
+  const ctx = document.getElementById('emi-chart');
+  if (emiChart) emiChart.destroy();
+  
+  emiChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Principal', 'Interest'],
+      datasets: [{
+        data: [principal, interest],
+        backgroundColor: ['#6366f1', '#ef4444']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+}
+
+// Sync inputs and sliders
+emiInputs.loan.addEventListener('input', (e) => { emiInputs.loanSlider.value = e.target.value; calculateEMI(); });
+emiInputs.loanSlider.addEventListener('input', (e) => { emiInputs.loan.value = e.target.value; calculateEMI(); });
+emiInputs.interest.addEventListener('input', (e) => { emiInputs.interestSlider.value = e.target.value; calculateEMI(); });
+emiInputs.interestSlider.addEventListener('input', (e) => { emiInputs.interest.value = e.target.value; calculateEMI(); });
+emiInputs.tenure.addEventListener('input', (e) => { emiInputs.tenureSlider.value = e.target.value; calculateEMI(); });
+emiInputs.tenureSlider.addEventListener('input', (e) => { emiInputs.tenure.value = e.target.value; calculateEMI(); });
+
+calculateEMI();
+
+// ========================================
+// SIP CALCULATOR
+// ========================================
+const sipInputs = {
+  amount: document.getElementById('sip-amount'),
+  amountSlider: document.getElementById('sip-amount-slider'),
+  return: document.getElementById('sip-return'),
+  returnSlider: document.getElementById('sip-return-slider'),
+  tenure: document.getElementById('sip-tenure'),
+  tenureSlider: document.getElementById('sip-tenure-slider')
+};
+
+let sipChart = null;
+
+function calculateSIP() {
+  const P = parseFloat(sipInputs.amount.value);
+  const r = parseFloat(sipInputs.return.value) / (12 * 100);
+  const n = parseFloat(sipInputs.tenure.value) * 12;
+  
+  const maturity = P * (((Math.pow(1 + r, n) - 1) / r) * (1 + r));
+  const invested = P * n;
+  const returns = maturity - invested;
+  
+  document.getElementById('sip-maturity').textContent = '₹' + Math.round(maturity).toLocaleString('en-IN');
+  document.getElementById('sip-invested').textContent = '₹' + invested.toLocaleString('en-IN');
+  document.getElementById('sip-returns').textContent = '₹' + Math.round(returns).toLocaleString('en-IN');
+  document.getElementById('sip-total').textContent = '₹' + Math.round(maturity).toLocaleString('en-IN');
+  
+  updateSIPChart(invested, returns);
+}
+
+function updateSIPChart(invested, returns) {
+  const ctx = document.getElementById('sip-chart');
+  if (sipChart) sipChart.destroy();
+  
+  sipChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Invested', 'Returns'],
+      datasets: [{
+        data: [invested, returns],
+        backgroundColor: ['#6366f1', '#10b981']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+}
+
+sipInputs.amount.addEventListener('input', (e) => { sipInputs.amountSlider.value = e.target.value; calculateSIP(); });
+sipInputs.amountSlider.addEventListener('input', (e) => { sipInputs.amount.value = e.target.value; calculateSIP(); });
+sipInputs.return.addEventListener('input', (e) => { sipInputs.returnSlider.value = e.target.value; calculateSIP(); });
+sipInputs.returnSlider.addEventListener('input', (e) => { sipInputs.return.value = e.target.value; calculateSIP(); });
+sipInputs.tenure.addEventListener('input', (e) => { sipInputs.tenureSlider.value = e.target.value; calculateSIP(); });
+sipInputs.tenureSlider.addEventListener('input', (e) => { sipInputs.tenure.value = e.target.value; calculateSIP(); });
+
+calculateSIP();
+
+// ========================================
+// COMPOUND INTEREST CALCULATOR
+// ========================================
+const compoundInputs = {
+  principal: document.getElementById('compound-principal'),
+  principalSlider: document.getElementById('compound-principal-slider'),
+  rate: document.getElementById('compound-rate'),
+  rateSlider: document.getElementById('compound-rate-slider'),
+  time: document.getElementById('compound-time'),
+  timeSlider: document.getElementById('compound-time-slider'),
+  frequency: document.getElementById('compound-frequency')
+};
+
+let compoundChart = null;
+
+function calculateCompound() {
+  const P = parseFloat(compoundInputs.principal.value);
+  const r = parseFloat(compoundInputs.rate.value) / 100;
+  const t = parseFloat(compoundInputs.time.value);
+  const n = parseFloat(compoundInputs.frequency.value);
+  
+  const A = P * Math.pow((1 + r / n), n * t);
+  const interest = A - P;
+  
+  document.getElementById('compound-maturity').textContent = '₹' + Math.round(A).toLocaleString('en-IN');
+  document.getElementById('compound-principal-result').textContent = '₹' + P.toLocaleString('en-IN');
+  document.getElementById('compound-interest').textContent = '₹' + Math.round(interest).toLocaleString('en-IN');
+  document.getElementById('compound-total').textContent = '₹' + Math.round(A).toLocaleString('en-IN');
+  
+  updateCompoundChart(P, interest);
+}
+
+function updateCompoundChart(principal, interest) {
+  const ctx = document.getElementById('compound-chart');
+  if (compoundChart) compoundChart.destroy();
+  
+  compoundChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Principal', 'Interest'],
+      datasets: [{
+        data: [principal, interest],
+        backgroundColor: ['#6366f1', '#10b981']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+}
+
+compoundInputs.principal.addEventListener('input', (e) => { compoundInputs.principalSlider.value = e.target.value; calculateCompound(); });
+compoundInputs.principalSlider.addEventListener('input', (e) => { compoundInputs.principal.value = e.target.value; calculateCompound(); });
+compoundInputs.rate.addEventListener('input', (e) => { compoundInputs.rateSlider.value = e.target.value; calculateCompound(); });
+compoundInputs.rateSlider.addEventListener('input', (e) => { compoundInputs.rate.value = e.target.value; calculateCompound(); });
+compoundInputs.time.addEventListener('input', (e) => { compoundInputs.timeSlider.value = e.target.value; calculateCompound(); });
+compoundInputs.timeSlider.addEventListener('input', (e) => { compoundInputs.time.value = e.target.value; calculateCompound(); });
+compoundInputs.frequency.addEventListener('change', calculateCompound);
+
+calculateCompound();
+
+// ========================================
+// LOAN ELIGIBILITY CALCULATOR
+// ========================================
+const eligibilityInputs = {
+  income: document.getElementById('eligibility-income'),
+  incomeSlider: document.getElementById('eligibility-income-slider'),
+  emi: document.getElementById('eligibility-emi'),
+  emiSlider: document.getElementById('eligibility-emi-slider'),
+  rate: document.getElementById('eligibility-rate'),
+  rateSlider: document.getElementById('eligibility-rate-slider'),
+  tenure: document.getElementById('eligibility-tenure'),
+  tenureSlider: document.getElementById('eligibility-tenure-slider')
+};
+
+function calculateEligibility() {
+  const income = parseFloat(eligibilityInputs.income.value);
+  const existingEMI = parseFloat(eligibilityInputs.emi.value);
+  const rate = parseFloat(eligibilityInputs.rate.value) / (12 * 100);
+  const tenure = parseFloat(eligibilityInputs.tenure.value) * 12;
+  
+  const availableForEMI = income * 0.5;
+  const newEMICapacity = availableForEMI - existingEMI;
+  
+  // Reverse EMI calculation to find loan amount
+  const loanEligible = (newEMICapacity * (Math.pow(1 + rate, tenure) - 1)) / (rate * Math.pow(1 + rate, tenure));
+  
+  document.getElementById('eligibility-loan').textContent = '₹' + Math.round(loanEligible).toLocaleString('en-IN');
+  document.getElementById('eligibility-income-result').textContent = '₹' + income.toLocaleString('en-IN');
+  document.getElementById('eligibility-available').textContent = '₹' + availableForEMI.toLocaleString('en-IN');
+  document.getElementById('eligibility-existing').textContent = '₹' + existingEMI.toLocaleString('en-IN');
+  document.getElementById('eligibility-capacity').textContent = '₹' + newEMICapacity.toLocaleString('en-IN');
+}
+
+eligibilityInputs.income.addEventListener('input', (e) => { eligibilityInputs.incomeSlider.value = e.target.value; calculateEligibility(); });
+eligibilityInputs.incomeSlider.addEventListener('input', (e) => { eligibilityInputs.income.value = e.target.value; calculateEligibility(); });
+eligibilityInputs.emi.addEventListener('input', (e) => { eligibilityInputs.emiSlider.value = e.target.value; calculateEligibility(); });
+eligibilityInputs.emiSlider.addEventListener('input', (e) => { eligibilityInputs.emi.value = e.target.value; calculateEligibility(); });
+eligibilityInputs.rate.addEventListener('input', (e) => { eligibilityInputs.rateSlider.value = e.target.value; calculateEligibility(); });
+eligibilityInputs.rateSlider.addEventListener('input', (e) => { eligibilityInputs.rate.value = e.target.value; calculateEligibility(); });
+eligibilityInputs.tenure.addEventListener('input', (e) => { eligibilityInputs.tenureSlider.value = e.target.value; calculateEligibility(); });
+eligibilityInputs.tenureSlider.addEventListener('input', (e) => { eligibilityInputs.tenure.value = e.target.value; calculateEligibility(); });
+
+calculateEligibility();
+</script>
+
+<%- include("partials/footer") %>

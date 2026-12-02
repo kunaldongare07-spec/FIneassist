@@ -1,0 +1,400 @@
+<%- include("partials/header") %>
+
+<div class="bidding-wrapper">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="/chitfunds" class="breadcrumb-link">← Back to Chit Funds</a>
+  </div>
+
+  <!-- BIDDING HEADER -->
+  <div class="bidding-header">
+    <div class="header-left">
+      <div class="chit-icon">🪙</div>
+      <div class="header-content">
+        <h1 class="bidding-title">Chit Auction Dashboard</h1>
+        <p class="bidding-subtitle">Live bidding session for this month's payout</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="chit-value-card">
+        <span class="value-label">Total Pool Amount</span>
+        <h2 class="value-amount">₹<%= chit.total_amount.toLocaleString('en-IN') %></h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO-CLOSE TIMER (Only if bidding is open) -->
+  <% if (!chit.bidding_closed) { %>
+    <div class="timer-banner">
+      <div class="timer-icon">⏰</div>
+      <div class="timer-content">
+        <span class="timer-label">Bidding Closes In</span>
+        <div class="countdown-display">
+          <div class="countdown-item">
+            <span class="countdown-number" id="hours">00</span>
+            <span class="countdown-text">Hours</span>
+          </div>
+          <span class="countdown-separator">:</span>
+          <div class="countdown-item">
+            <span class="countdown-number" id="minutes">15</span>
+            <span class="countdown-text">Minutes</span>
+          </div>
+          <span class="countdown-separator">:</span>
+          <div class="countdown-item">
+            <span class="countdown-number" id="seconds">00</span>
+            <span class="countdown-text">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- AUCTION STATUS INDICATOR -->
+  <div class="status-banner <%= chit.bidding_closed ? 'closed' : 'active' %>">
+    <div class="status-icon">
+      <%= chit.bidding_closed ? '🏁' : '⏰' %>
+    </div>
+    <div class="status-content">
+      <span class="status-label">Auction Status</span>
+      <span class="status-text">
+        <%= chit.bidding_closed ? 'Bidding Closed - Winner Declared' : 'Bidding Open - Place Your Bid' %>
+      </span>
+    </div>
+    <% if (!chit.bidding_closed) { %>
+      <div class="status-pulse"></div>
+    <% } %>
+  </div>
+
+  <!-- BIDDING ACTIVE STATE -->
+  <% if (!chit.bidding_closed) { %>
+
+    <div class="bidding-section">
+
+      <!-- HOW IT WORKS INFO -->
+      <div class="info-card">
+        <div class="info-icon">ℹ️</div>
+        <div class="info-content">
+          <h3>How Bidding Works</h3>
+          <p>Enter the <strong>discount amount</strong> you're willing to accept from the total pool. The <strong>lowest bid wins</strong> and receives the remaining amount. Other members share the discount equally. If you don't need funds this month, you can <strong>skip and wait for next month</strong>.</p>
+        </div>
+      </div>
+
+      <!-- BID OPTIONS GRID -->
+      <div class="bid-options-grid">
+
+        <!-- OPTION 1: PLACE BID -->
+        <div class="bid-option-card">
+          <div class="option-badge primary">Option 1</div>
+          <div class="option-icon">💰</div>
+          <h3 class="option-title">Place Your Bid</h3>
+          <p class="option-desc">Enter your discount amount and compete to win this month's payout</p>
+
+          <form action="/submit-bid/<%= chit.id %>" method="POST" class="bid-form">
+            
+            <div class="bid-input-group">
+              <label for="bid_amount" class="input-label">Your Bid Amount (Discount)</label>
+              <div class="input-wrapper">
+                <span class="input-prefix">₹</span>
+                <input 
+                  type="number" 
+                  id="bid_amount"
+                  name="bid_amount" 
+                  required 
+                  placeholder="Enter discount amount"
+                  min="0"
+                  max="<%= chit.total_amount %>"
+                  class="bid-input"
+                >
+              </div>
+              <span class="input-hint">Lower bid = Higher chance of winning</span>
+            </div>
+
+            <!-- BID CALCULATION PREVIEW -->
+            <div class="calculation-preview">
+              <div class="calc-row">
+                <span class="calc-label">Pool Amount</span>
+                <span class="calc-value">₹<%= chit.total_amount.toLocaleString('en-IN') %></span>
+              </div>
+              <div class="calc-row">
+                <span class="calc-label">Your Bid (Discount)</span>
+                <span class="calc-value">- ₹<span id="previewBid">0</span></span>
+              </div>
+              <div class="calc-divider"></div>
+              <div class="calc-row highlight">
+                <span class="calc-label">You Will Receive</span>
+                <span class="calc-value">₹<span id="previewReceive"><%= chit.total_amount.toLocaleString('en-IN') %></span></span>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-bid-btn">
+              <span class="btn-icon">✓</span>
+              Submit Bid
+            </button>
+
+          </form>
+        </div>
+
+        <!-- OPTION 2: SKIP THIS MONTH -->
+        <div class="bid-option-card skip">
+          <div class="option-badge secondary">Option 2</div>
+          <div class="option-icon">⏭️</div>
+          <h3 class="option-title">Skip This Month</h3>
+          <p class="option-desc">Don't need funds right now? Pass this month and participate in future auctions</p>
+
+          <div class="skip-benefits">
+            <div class="skip-benefit-item">
+              <span class="benefit-icon">✓</span>
+              <span class="benefit-text">No penalty for skipping</span>
+            </div>
+            <div class="skip-benefit-item">
+              <span class="benefit-icon">✓</span>
+              <span class="benefit-text">Remain eligible for future months</span>
+            </div>
+            <div class="skip-benefit-item">
+              <span class="benefit-icon">✓</span>
+              <span class="benefit-text">Still receive dividend share</span>
+            </div>
+          </div>
+
+          <form action="/skip-bid/<%= chit.id %>" method="POST" class="skip-form">
+            <input type="hidden" name="skip_reason" value="Not needed this month">
+            <button type="button" class="skip-btn" onclick="window.location.href='/profile'">
+            <span class="btn-icon">⏭️</span>
+            Skip & Wait for Next Month
+            </button>
+          </form>
+
+          <p class="skip-note">💡 You'll still pay your monthly contribution and receive your share of the winning bid discount.</p>
+        </div>
+
+      </div>
+
+      <!-- CLOSE BIDDING SECTION (FOREMAN ONLY) -->
+      <div class="foreman-controls">
+        <div class="foreman-header">
+          <div class="foreman-icon">👨‍💼</div>
+          <div class="foreman-content">
+            <h4 class="foreman-title">Foreman Controls</h4>
+            <p class="foreman-desc">Only the foreman can manually close bidding before the timer expires</p>
+          </div>
+        </div>
+        <form action="/close-bidding/<%= chit.id %>" method="POST">
+          <button type="submit" class="close-bidding-btn">
+            <span class="btn-icon">🔒</span>
+            Close Bidding & Declare Winner
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+  <% } else { %>
+
+    <!-- AUCTION RESULT (CLOSED STATE) -->
+    <div class="auction-result-section">
+
+      <!-- WINNER ANNOUNCEMENT -->
+      <div class="winner-announcement">
+        <div class="winner-badge">🏆</div>
+        <h2 class="winner-title">Auction Winner</h2>
+        <div class="winner-info">
+          <div class="winner-avatar">👤</div>
+          <div class="winner-details">
+            <span class="winner-label">Winner</span>
+            <h3 class="winner-name"><%= winnerName || "Not Declared Yet" %></h3>
+          </div>
+        </div>
+        <div class="winning-bid-display">
+          <span class="winning-label">Winning Bid (Discount)</span>
+          <h2 class="winning-amount">₹<%= chit.winning_bid.toLocaleString('en-IN') %></h2>
+        </div>
+      </div>
+
+      <!-- PAYOUT BREAKDOWN -->
+      <div class="payout-breakdown-card">
+        <h2 class="breakdown-title">Payout Breakdown</h2>
+        
+        <div class="breakdown-section">
+          <h4 class="breakdown-section-title">Winner Receives</h4>
+          <div class="breakdown-grid">
+            
+            <div class="breakdown-item">
+              <span class="breakdown-icon">💰</span>
+              <div class="breakdown-content">
+                <span class="breakdown-label">Total Pool Amount</span>
+                <span class="breakdown-value">₹<%= chit.total_amount.toLocaleString('en-IN') %></span>
+              </div>
+            </div>
+
+            <div class="breakdown-item subtract">
+              <span class="breakdown-icon">➖</span>
+              <div class="breakdown-content">
+                <span class="breakdown-label">Winning Bid (Discount)</span>
+                <span class="breakdown-value">₹<%= chit.winning_bid.toLocaleString('en-IN') %></span>
+              </div>
+            </div>
+
+            <div class="breakdown-divider"></div>
+
+            <div class="breakdown-item result">
+              <span class="breakdown-icon">✓</span>
+              <div class="breakdown-content">
+                <span class="breakdown-label">Winner Gets</span>
+                <span class="breakdown-value highlight">
+                  ₹<%= (chit.total_amount - chit.winning_bid).toLocaleString('en-IN') %>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="breakdown-section">
+          <h4 class="breakdown-section-title">Member Distribution</h4>
+          <div class="breakdown-grid">
+            
+            <div class="breakdown-item">
+              <span class="breakdown-icon">🪙</span>
+              <div class="breakdown-content">
+                <span class="breakdown-label">Winning Bid Amount</span>
+                <span class="breakdown-value">₹<%= chit.winning_bid.toLocaleString('en-IN') %></span>
+              </div>
+            </div>
+
+            <div class="breakdown-item subtract">
+              <span class="breakdown-icon">📊</span>
+              <div class="breakdown-content">
+                <span class="breakdown-label">Platform Commission (5%)</span>
+                <span class="breakdown-value">₹<%= chit.commission_amount.toLocaleString('en-IN') %></span>
+              </div>
+            </div>
+
+            <div class="breakdown-divider"></div>
+
+            <div class="breakdown-item">
+              <span class="breakdown-icon">💵</span>
+              <div class="breakdown-content">
+                <span class="breakdown-label">Distributable to Members</span>
+                <span class="breakdown-value">₹<%= chit.distributable_amount.toLocaleString('en-IN') %></span>
+              </div>
+            </div>
+
+            <div class="breakdown-item result">
+              <span class="breakdown-icon">👥</span>
+              <div class="breakdown-content">
+                <span class="breakdown-label">Each Member Receives</span>
+                <span class="breakdown-value highlight">
+                  ₹<%= chit.per_member_share.toLocaleString('en-IN') %>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SUMMARY CARD -->
+      <div class="summary-card">
+        <div class="summary-icon">📌</div>
+        <div class="summary-content">
+          <h4>Summary</h4>
+          <p>The winner bid ₹<%= chit.winning_bid.toLocaleString('en-IN') %> as discount and will receive ₹<%= (chit.total_amount - chit.winning_bid).toLocaleString('en-IN') %>. The remaining ₹<%= chit.winning_bid.toLocaleString('en-IN') %> is distributed among members, with each receiving ₹<%= chit.per_member_share.toLocaleString('en-IN') %> after deducting 5% platform commission.</p>
+        </div>
+      </div>
+
+    </div>
+
+  <% } %>
+
+</div>
+
+<script>
+// ========================================
+// COUNTDOWN TIMER (15 MINUTES)
+// ========================================
+<% if (!chit.bidding_closed) { %>
+  const countdownDuration = 24 * 3600; // 15 minutes in seconds
+  let timeRemaining = countdownDuration;
+
+  const hoursEl = document.getElementById('hours');
+  const minutesEl = document.getElementById('minutes');
+  const secondsEl = document.getElementById('seconds');
+
+  function updateCountdown() {
+    const hours = Math.floor(timeRemaining / 3600);
+    const minutes = Math.floor((timeRemaining % 3600) / 60);
+    const seconds = timeRemaining % 60;
+
+    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+
+    if (timeRemaining <= 0) {
+      clearInterval(countdownInterval);
+      // Auto-close bidding when timer expires
+      autoCloseBidding();
+    }
+
+    timeRemaining--;
+  }
+
+  function autoCloseBidding() {
+    // Show alert
+    alert('⏰ Time\'s up! Bidding is now closed. Declaring winner...');
+    
+    // Submit the close bidding form automatically
+    const closeForm = document.querySelector('form[action^="/close-bidding"]');
+    if (closeForm) {
+      closeForm.submit();
+    }
+  }
+
+  // Update countdown every second
+  const countdownInterval = setInterval(updateCountdown, 1000);
+  updateCountdown(); // Initial call
+<% } %>
+
+// ========================================
+// REAL-TIME BID CALCULATION PREVIEW
+// ========================================
+const bidInput = document.getElementById('bid_amount');
+const previewBid = document.getElementById('previewBid');
+const previewReceive = document.getElementById('previewReceive');
+const poolAmount = <%= chit.total_amount %>;
+
+if (bidInput && previewBid && previewReceive) {
+  bidInput.addEventListener('input', (e) => {
+    const bidValue = parseFloat(e.target.value) || 0;
+    const receiveAmount = poolAmount - bidValue;
+    
+    previewBid.textContent = bidValue.toLocaleString('en-IN');
+    previewReceive.textContent = receiveAmount.toLocaleString('en-IN');
+  });
+}
+
+// ========================================
+// SKIP CONFIRMATION
+// ========================================
+const skipForm = document.querySelector('.skip-form');
+if (skipForm) {
+  skipForm.addEventListener('submit', (e) => {
+    const confirmed = confirm(
+      '⏭️ Are you sure you want to skip this month\'s bidding?\n\n' +
+      'You will:\n' +
+      '✓ Remain in the chit fund\n' +
+      '✓ Still pay your monthly contribution\n' +
+      '✓ Receive your dividend share\n' +
+      '✓ Be eligible to bid in future months\n\n' +
+      'Click OK to confirm, or Cancel to go back.'
+    );
+    
+    if (!confirmed) {
+      e.preventDefault();
+    }
+  });
+}
+</script>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,52 @@
+<%- include("partials/header") %>
+
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="login-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <span>DhanSetu</span>
+    </div>
+
+    <h1 class="login-title">Welcome back</h1>
+    <p class="login-sub">Sign in with your Email or Aadhar number</p>
+
+    <form action="/login" method="POST" class="login-form">
+      <div class="field-group">
+        <label for="identifier">Email or Aadhar</label>
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <input
+            type="text"
+            id="identifier"
+            name="identifier"
+            placeholder="you@email.com or 1234 5678 9012"
+            autocomplete="off"
+            required
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="login-btn">
+        Sign In
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </form>
+
+    <p class="login-footer-text">
+      New here? <a href="/onboarding">Create an account</a>
+    </p>
+
+  </div>
+</div>
+
+<%- include("partials/footer") %>
